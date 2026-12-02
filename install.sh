@@ -50,7 +50,7 @@ echo "Build mode = $BUILD_TYPE"
 
 WGET="wget --timeout=60 --tries=10 --connect-timeout=30 --no-check-certificate --no-clobber"
 
-echo "Downloading and building Protobuf/LLVM at $ICSC_HOME/build_deps..."
+echo "Downloading and building Protobuf at $ICSC_HOME/build_deps..."
 cd $ICSC_HOME
 mkdir -p build_deps
 
@@ -68,37 +68,16 @@ tar -xkf v3.19.4.tar.gz
 )
 
 # ################################################################################
-# Download, unpack, build, install Clang and LLVM
-cd $ICSC_HOME/build_deps
-${WGET} https://github.com/llvm/llvm-project/releases/download/llvmorg-18.1.8/cmake-18.1.8.src.tar.xz
-${WGET} https://github.com/llvm/llvm-project/releases/download/llvmorg-18.1.8/clang-18.1.8.src.tar.xz
-${WGET} https://github.com/llvm/llvm-project/releases/download/llvmorg-18.1.8/llvm-18.1.8.src.tar.xz
-${WGET} https://raw.githubusercontent.com/macports/macports-ports/3e8ffa3fc0a854820d1917bffacc29624ff66a85/lang/llvm-18/files/0140-llvm-no-cmp-spec.patch
-${WGET} https://raw.githubusercontent.com/macports/macports-ports/3e8ffa3fc0a854820d1917bffacc29624ff66a85/lang/llvm-18/files/0141-infinity_nan.patch
-${WGET} https://github.com/llvm/llvm-project/commit/477a65a051ce151895193f8dede1262fdc251132.patch?full_index=1 -O 477a65a051ce151895193f8dede1262fdc251132.patch || true
-${WGET} https://raw.githubusercontent.com/Homebrew/homebrew-core/427d557f522fcb9f745e5e4cf412ea5113f6a9b9/Patches/llvm/18.x-arm64e.x1-support.patch
-if ! test -d llvm-18.1.8.src; then
-    tar -xf cmake-18.1.8.src.tar.xz
-    tar -xf clang-18.1.8.src.tar.xz
-    tar -xf llvm-18.1.8.src.tar.xz
-    ln -sfn `realpath cmake-18.1.8.src` cmake
-    ln -sfn `realpath clang-18.1.8.src` clang
-    ln -sfn `realpath llvm-18.1.8.src` llvm
-    patch -i 0140-llvm-no-cmp-spec.patch
-    patch -f -i 0141-infinity_nan.patch || true
-    patch -i 477a65a051ce151895193f8dede1262fdc251132.patch
-    patch -i 18.x-arm64e.x1-support.patch
+# Clang and LLVM: use an existing LLVM 20+ install (Homebrew llvm@23 by default)
+# Override with LLVM_PREFIX=/path/to/llvm (the prefix containing lib/cmake/llvm)
+if [ -z "$LLVM_PREFIX" ]; then
+    LLVM_PREFIX="$(brew --prefix llvm@23 2>/dev/null)" || true
 fi
-(
-    mkdir -p llvm-build
-    cmake -S llvm -B llvm-build -DLLVM_ENABLE_ASSERTIONS=ON -DLLVM_TARGETS_TO_BUILD="AArch64;X86" \
-              -DLLVM_ENABLE_PROJECTS=clang -DCMAKE_BUILD_TYPE=Release -G "Unix Makefiles" \
-              -DCMAKE_INSTALL_PREFIX=$ICSC_HOME -DGCC_INSTALL_PREFIX=$GCC_INSTALL_PREFIX \
-              -DCMAKE_CXX_STANDARD=20 -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_TESTS=OFF \
-              -DLLVM_BUILD_LLVM_DYLIB=ON -DLLVM_LINK_LLVM_DYLIB=ON -DCLANG_LINK_CLANG_DYLIB=ON
-    make -C llvm-build -j12
-    make -C llvm-build install
-)
+if ! test -f "$LLVM_PREFIX/lib/cmake/llvm/LLVMConfig.cmake"; then
+    echo "LLVM not found at '$LLVM_PREFIX'. Run 'brew install llvm@23' or set LLVM_PREFIX"
+    exit 1
+fi
+echo "LLVM folder = $LLVM_PREFIX"
 
 # ################################################################################
 # Download, unpack, build, install GDB with Python3
@@ -125,7 +104,8 @@ cd $CWD_DIR
     fi
 
     mkdir -p "$BUILD_DIR"
-    cmake -S . -B "$BUILD_DIR" -DCMAKE_BUILD_TYPE=$BUILD_TYPE -DCMAKE_INSTALL_PREFIX=$ICSC_HOME -DCMAKE_CXX_STANDARD=20 -DENABLE_PTHREADS=$PTHREADS $DEBUG_POSTFIX_ARG
+    cmake -S . -B "$BUILD_DIR" -DCMAKE_BUILD_TYPE=$BUILD_TYPE -DCMAKE_INSTALL_PREFIX=$ICSC_HOME -DCMAKE_CXX_STANDARD=20 -DENABLE_PTHREADS=$PTHREADS $DEBUG_POSTFIX_ARG \
+          -DLLVM_DIR="$LLVM_PREFIX/lib/cmake/llvm" -DClang_DIR="$LLVM_PREFIX/lib/cmake/clang"
     make -C "$BUILD_DIR" -j12
     make -C "$BUILD_DIR" install
 )

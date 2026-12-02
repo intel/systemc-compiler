@@ -8,7 +8,11 @@
 cmake_minimum_required(VERSION 3.5)
 project(sctool)
 
-find_package(LLVM $ENV{LLVM_VER} EXACT REQUIRED CONFIG)
+find_package(LLVM REQUIRED CONFIG)
+if (LLVM_PACKAGE_VERSION VERSION_LESS 20)
+    message(FATAL_ERROR "LLVM ${LLVM_PACKAGE_VERSION} found, LLVM 20 or later is required")
+endif()
+find_package(Clang REQUIRED CONFIG HINTS "${LLVM_DIR}/../clang")
 
 set(CMAKE_CXX_FLAGS_DEBUG "-g")
 set(CMAKE_CXX_FLAGS_RELEASE "-DNDEBUG -O3 -fno-tree-vectorize")
@@ -42,10 +46,15 @@ endif()
 
 # SystemC Precompiled header to speed-up parsing in debug build
 SET(CLANG_CXX_EXECUTABLE ${LLVM_TOOLS_BINARY_DIR}/clang++)
-SET(CLANG_INT_INC_DIR ${LLVM_LIBRARY_DIR}/clang/${LLVM_PACKAGE_VERSION}/include)
+# Clang resource directory (builtin headers), named by major version only
+# Derived from LLVM_DIR (<prefix>/lib/cmake/llvm) rather than LLVM_LIBRARY_DIR
+# so a stable symlinked prefix (e.g. Homebrew opt/) is kept, not resolved
+get_filename_component(CLANG_RESOURCE_DIR
+                       "${LLVM_DIR}/../../clang/${LLVM_VERSION_MAJOR}" ABSOLUTE)
+SET(CLANG_INT_INC_DIR ${CLANG_RESOURCE_DIR}/include)
 
 message(STATUS "CLANG_CXX_EXECUTABLE ${CLANG_CXX_EXECUTABLE}")
-message(STATUS "CLANG_INT_INC_DIR ${CLANG_INT_INC_DIR}")
+message(STATUS "CLANG_RESOURCE_DIR ${CLANG_RESOURCE_DIR}")
 
 SET(SYSTEMC_PCH ${CMAKE_BINARY_DIR}/systemc/systemc.h.pch)
 

@@ -592,7 +592,7 @@ std::string ScProcAnalyzer::analyzeSvaProperties(
     // Add all used variable to state
     for (const FieldDecl* propDecl : properties) {
         // Get actual parent class, required for assertion in base classes
-        QualType partype(propDecl->getParent()->getTypeForDecl(), 0);
+        QualType partype = getDeclType(propDecl->getParent());
         SValue propmodval = getBaseClass(modval, partype);
         travConst.setModval(propmodval ? propmodval : modval);
 
@@ -679,7 +679,7 @@ std::string ScProcAnalyzer::analyzeSvaProperties(
     std::string propStr;
     for (const FieldDecl* propDecl : properties) {
         // Get actual parent class, required for assertion in base classes
-        QualType partype(propDecl->getParent()->getTypeForDecl(), 0);
+        QualType partype = getDeclType(propDecl->getParent());
         SValue propmodval = getBaseClass(modval, partype);
         propmodval = propmodval ? propmodval : modval;
         travProc.setModval(propmodval);
