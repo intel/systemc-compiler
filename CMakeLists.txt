@@ -8,7 +8,10 @@
 cmake_minimum_required(VERSION 3.5)
 project(sctool)
 
-find_package(LLVM $ENV{LLVM_VER} EXACT REQUIRED CONFIG)
+find_package(LLVM REQUIRED CONFIG)
+if (LLVM_PACKAGE_VERSION VERSION_LESS 18)
+    message(FATAL_ERROR "LLVM ${LLVM_PACKAGE_VERSION} found, LLVM 18 or later is required")
+endif()
 
 set(CMAKE_CXX_FLAGS_DEBUG "-g")
 set(CMAKE_CXX_FLAGS_RELEASE "-DNDEBUG -O3 -fno-tree-vectorize")

@@ -1499,7 +1499,7 @@ std::pair<RecordView, clang::CXXMethodDecl*> ProcessView::getLocation() const
         
         if (entry.first) {
             // Get RecordView for process host class, may be it is base class 
-            QualType procClassType = QualType(entry.first->getTypeForDecl(), 0);
+            QualType procClassType = getDeclType(entry.first);
 
             if (auto procClass = findBaseClassByType(parentModule, procClassType)) {
                 clang::CXXMethodDecl* procDecl = entry.second;

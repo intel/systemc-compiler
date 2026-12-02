@@ -17,6 +17,7 @@
 #include <sc_tool/utils/StringFormat.h>
 #include <sc_tool/utils/DebugOptions.h>
 #include <sc_tool/utils/CppTypeTraits.h>
+#include <sc_tool/utils/ScTypeTraits.h>
 #include <clang/AST/Decl.h>
 #include <clang/AST/RecordLayout.h>
 #include <clang/AST/VTableBuilder.h>
@@ -200,8 +201,7 @@ ObjectMap::resolvePointer(PtrOrRefObject ptrObj)
 void sc_elab::DesignDbGenerator::run(clang::CXXRecordDecl* modRecordDecl,
                                    void* objectPtr)
 {
-    TypedObject tObj{objectPtr, modRecordDecl->getTypeForDecl()->
-                     getCanonicalTypeInternal()};
+    TypedObject tObj{objectPtr, getDeclType(modRecordDecl)};
 
     auto scModObj = *tObj.getAs<ScObject>();
 

@@ -147,7 +147,7 @@ std::optional<QualType> getParentClass(const SValue& val)
             }
         }
         if (auto recDecl = dyn_cast<RecordDecl>(declCtx)) {
-            return QualType(recDecl->getTypeForDecl(), 0);
+            return getDeclType(recDecl);
         }    
     }
     
@@ -187,12 +187,12 @@ void correctParentBaseClass(SValue& val)
                     b.getType()->getAs<clang::TemplateSpecializationType>()->
                     getTemplateName().getAsTemplateDecl()->getTemplatedDecl())) 
             {
-                clang::Type* type = const_cast<clang::Type*>(baseClass->getTypeForDecl());
+                clang::Type* type = const_cast<clang::Type*>(getDeclType(baseClass).getTypePtr());
                 bases.push_back(type);
             }
         } else {
             if (baseClass->getQualifiedNameAsString() != "sc_core::sc_module") {
-                clang::Type* type = const_cast<clang::Type*>(baseClass->getTypeForDecl());
+                clang::Type* type = const_cast<clang::Type*>(getDeclType(baseClass).getTypePtr());
                 bases.push_back(type);
             }    
         }

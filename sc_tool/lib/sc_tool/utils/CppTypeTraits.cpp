@@ -16,6 +16,8 @@
 #include "clang/AST/ExprCXX.h"
 #include "clang/AST/DeclCXX.h"
 #include "clang/AST/DeclTemplate.h"
+#include "clang/AST/ASTContext.h"
+#include "llvm/Config/llvm-config.h"
 #include <iostream>
 
 namespace sc {
@@ -52,7 +54,16 @@ char getRadix(const std::string& s)
 }
 
 // Get canonical type with qualifiers removed
-clang::QualType getPureType(clang::QualType type) 
+clang::QualType getDeclType(const clang::TagDecl* decl)
+{
+#if LLVM_VERSION_MAJOR >= 22
+    return decl->getASTContext().getCanonicalTagType(decl);
+#else
+    return decl->getTypeForDecl()->getCanonicalTypeInternal();
+#endif
+}
+
+clang::QualType getPureType(clang::QualType type)
 {
     type = type.getNonReferenceType();  // Remove reference
     type = type.getCanonicalType();

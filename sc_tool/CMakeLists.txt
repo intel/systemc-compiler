@@ -30,8 +30,7 @@ target_link_libraries(SysCRTTI
         PUBLIC
         SVC::systemc
         PRIVATE
-        LLVMCore
-        LLVMSupport
+        LLVM
         )
 
 target_include_directories(SysCRTTI PUBLIC
@@ -151,24 +150,7 @@ target_link_libraries(SCTool
         sc_elab_proto
         SysCRTTI
         PRIVATE
-        LLVMX86AsmParser
-        LLVMX86Desc
-        LLVMX86Info
-        LLVMipo
-        LLVMScalarOpts
-        LLVMInstCombine
-        LLVMTransformUtils
-        LLVMAnalysis
-        LLVMTarget
-        LLVMOption
-        LLVMMCParser
-        LLVMMC
-        LLVMObject
-        LLVMBitReader
-        LLVMCore
-        LLVMSupport
-        LLVMFrontendOpenMP
-        LLVMWindowsDriver
+        LLVM
         clang-cpp
         ${system_libs}
         )
