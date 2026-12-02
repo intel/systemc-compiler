@@ -10,7 +10,7 @@
 #  SystemC_TARGET_ARCH - Target architecture according to the Accellera SystemC conventions
 #  SystemC_CXX_STANDARD - Preferred C++ standard
 #  SystemC_CXX_STANDARD_REQUIRED - Determine whether the selected C++ standard is a requirement
-#  CLANG_INT_INC_DIR - Location of Clang internal headers, required to run tool
+#  CLANG_RESOURCE_DIR - Clang resource dir (internal headers), required to run tool
 @PACKAGE_INIT@
 
 # Checking PThread are installed, required for SystemC 
@@ -33,5 +33,6 @@ set (SystemC_TARGET_ARCH @SystemC_TARGET_ARCH@)
 set (SystemC_CXX_STANDARD @CMAKE_CXX_STANDARD@)
 set (SystemC_CXX_STANDARD_REQUIRED @CMAKE_CXX_STANDARD_REQUIRED@)
 
-# CLang internal headers, required as sc_tool located out of CLang folder
-set (CLANG_INT_INC_DIR "$ENV{ICSC_HOME}/lib/clang/$ENV{LLVM_VER}/include")
+# CLang resource dir (internal headers), required as sc_tool located out of
+# CLang folder. Recorded from the LLVM that ICSC was built against.
+set (CLANG_RESOURCE_DIR "@CLANG_RESOURCE_DIR@")

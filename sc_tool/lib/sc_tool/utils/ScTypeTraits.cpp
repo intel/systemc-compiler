@@ -125,6 +125,7 @@ public:
     const clang::ClassTemplateDecl *scVectorDecl;
     const clang::ClassTemplateDecl *stdVectorDecl;
     const clang::ClassTemplateDecl *stdArrayDecl;
+    clang::QualType stdStringType;
     const clang::ClassTemplateDecl *scInDecl;
     const clang::ClassTemplateDecl *sctInDecl;
     const clang::ClassTemplateDecl *scOutDecl;
@@ -151,7 +152,9 @@ DeclDB::DeclDB(const clang::ASTContext &ctx)
     for (auto match: matches) {
         const FunctionDecl *fDecl = match.getNodeAs<FunctionDecl>("waitDecl");
         auto contexts = getDeclContexts(fDecl);
-        if (contexts.back()->getNameAsString() == "sc_core")
+        // Global wait() (e.g. POSIX <sys/wait.h>) has no named context
+        if (!contexts.empty() &&
+            contexts.back()->getNameAsString() == "sc_core")
             waitDecls.insert(fDecl);
     }
 
@@ -247,6 +250,10 @@ DeclDB::DeclDB(const clang::ASTContext &ctx)
     matches = match(classTemplateDecl(hasName("std::array")).bind("std::array"), astCtx);
     SCT_TOOL_ASSERT(matches.size() > 0, "Error declaration match");
     stdArrayDecl = matches[0].getNodeAs<ClassTemplateDecl>("std::array")->getCanonicalDecl();
+
+    matches = match(typedefNameDecl(hasName("std::string")).bind("std::string"), astCtx);
+    SCT_TOOL_ASSERT(matches.size() > 0, "Error declaration match");
+    stdStringType = getPureType(matches[0].getNodeAs<TypedefNameDecl>("std::string")->getUnderlyingType());
 
     matches = match(classTemplateDecl(hasName("sc_core::sc_in")).bind("sc_core::sc_in"), astCtx);
     SCT_TOOL_ASSERT(matches.size() > 0, "Error declaration match");
@@ -787,6 +794,13 @@ bool isStdArray(clang::QualType type)
     type = getPureType(type);
     
     return (!type.isNull() && getAsClassTemplateDecl(type) == db->stdArrayDecl);
+}
+
+bool isStdString(clang::QualType type)
+{
+    if (type.isNull()) return false;
+    
+    return (getPureType(type) == db->stdStringType);
 }
 
 bool isScBasePort(clang::QualType type)

@@ -340,16 +340,6 @@ bool isUnsigned32bitOrLess(clang::QualType type)
     return false;
 }
 
-// Check if the type is std::string
-bool isStdString(clang::QualType type)
-{
-    if (type.isNull()) return false;
-    
-    std::string typeName = type->getCanonicalTypeInternal().getAsString();
-    return (typeName.find("std::") != std::string::npos && 
-            typeName.find("basic_string<char>") != std::string::npos);
-}
-
 // Check if the type is const char *
 bool isConstCharPtr(QualType type)
 {
@@ -677,7 +667,13 @@ std::optional<std::string> getNamespaceAsStr(const clang::Decl *decl)
     if (!declCtx->isNamespace())
         return std::nullopt;
 
+    // Skip inline namespaces, e.g. libc++ std::__1 is reported as std
     auto nd = llvm::cast<clang::NamespaceDecl>(declCtx);
+    while (nd->isInline()) {
+        auto parent = llvm::dyn_cast<clang::NamespaceDecl>(nd->getParent());
+        if (!parent) break;
+        nd = parent;
+    }
     return std::string(nd->getName());
 }
 
