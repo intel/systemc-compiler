@@ -59,7 +59,7 @@ add_custom_command(OUTPUT ${SYSTEMC_PCH}
         DEPENDS systemc
         COMMENT "Generating SystemC precompiled header ${SYSTEMC_PCH}"
         )
-add_custom_target(systemcPCH DEPENDS ${SYSTEMC_PCH})
+# add_custom_target(systemcPCH DEPENDS ${SYSTEMC_PCH})
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 

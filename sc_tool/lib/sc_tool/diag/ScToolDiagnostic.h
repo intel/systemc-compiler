@@ -43,11 +43,8 @@ struct InternalErrorException : public std::exception {
     explicit InternalErrorException(std::string msg_) : 
         msg("Fatal error : " + msg_)
     {}
-    
-    const char* what() const 
-    _GLIBCXX_TXN_SAFE_DYN _GLIBCXX_USE_NOEXCEPT override {
-        return msg.c_str();
-    }
+
+    const char *what() const noexcept override { return msg.c_str(); }
 };
 
 

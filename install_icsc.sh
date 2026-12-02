@@ -72,7 +72,7 @@ echo "*** Building Examples ***"
 cd $ICSC_HOME
 (    
     source setenv.sh
-    mkdir build -p && cd build
+    mkdir -p build && cd build
     cmake ../ -DCMAKE_BUILD_TYPE=$BUILD_TYPE # prepare Makefiles
     cd designs/examples                # run examples only
     ctest -j12                         # compile and run Verilog generation
