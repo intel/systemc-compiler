@@ -25,27 +25,23 @@ const SValue sc::ZW_VALUE = SValue(APSInt(32, true), 100);
 // ===========================================================================
 // SValue implementation 
 
-void SValue::free_members() {
+SValue::~SValue() {
     if (type == otMemory) {
         SCT_TOOL_ASSERT (memory, "Null memory in free");
         delete memory;
-        memory = nullptr;
     } else
     if (type == otIntegerDec || type == otIntegerHex || type == otIntegerBin ||
         type == otIntegerOct || type == otZeroWidth) {
         SCT_TOOL_ASSERT (integer, "Null integer in free");
         delete integer;
-        integer = nullptr;
     } else 
     if (type == otChannel) {
         // Do not delete channel
         SCT_TOOL_ASSERT (channel, "Null channel in free");
-        channel = nullptr;
     } else {
         // Do not delete anything for unknown type
         SCT_TOOL_ASSERT (integer == nullptr, "Not null unknown pointer");
     }
-    type = otUnknown;
 }
 
 SValue::SValue() : type(otUnknown), integer(nullptr)
@@ -151,53 +147,33 @@ SValue::SValue(const SValue &rhs)
     type = rhs.type;
 }
 
+// Move constructor, @rhs becomes unknown value
+SValue::SValue(SValue &&rhs) noexcept : type(rhs.type)
+{
+    // All union members are pointers, take over the one in use
+    memory = rhs.memory;
+    rhs.type = otUnknown;
+    rhs.memory = nullptr;
+}
+
 // Copy assign
 SValue& SValue::operator = (const SValue &rhs) 
 {
-    // Exclude self-assignment, must be here as @free_members() called below 
-    // destroys @rhs if it is the same object
+    // Exclude self-assignment
     if (operator == (rhs)) {
         return *this;
     }
-    
-    free_members();
-    if (rhs.isVariable()) {
-        SCT_TOOL_ASSERT (rhs.type == otMemory, "Incorrect SValue type");
-        memory = new SVariable(rhs.getVariable());
-    } else 
-    if (rhs.isTmpVariable()) {
-        SCT_TOOL_ASSERT (rhs.type == otMemory, "Incorrect SValue type");
-        memory = new STmpVariable(rhs.getTmpVariable());
-    } else 
-    if (rhs.isArray()) {
-        SCT_TOOL_ASSERT (rhs.type == otMemory, "Incorrect SValue type");
-        memory = new SArray(rhs.getArray());
-    } else 
-    if (rhs.isRecord()) {
-        SCT_TOOL_ASSERT (rhs.type == otMemory, "Incorrect SValue type");
-        memory = new SRecord(rhs.getRecord());
-    } else 
-    if (rhs.isSimpleObject()) {
-        SCT_TOOL_ASSERT (rhs.type == otMemory, "Incorrect SValue type");
-        memory = new SObject(rhs.getSimpleObject());
-    } else 
-    if (rhs.isInteger()) {
-        SCT_TOOL_ASSERT (rhs.type == otIntegerDec || rhs.type == otIntegerHex || 
-                         rhs.type == otIntegerBin || rhs.type == otIntegerOct ||
-                         rhs.type == otZeroWidth, 
-                         "Incorrect SValue type");
-        integer = new APSInt(rhs.getInteger());
-    } else 
-    if (rhs.isScChannel()) {
-        // Copy pointer for channel
-        SCT_TOOL_ASSERT (rhs.type == otChannel, "Incorrect SValue type");
-        channel = rhs.channel; 
-    } else {
-        // Type unknown
-        SCT_TOOL_ASSERT (rhs.type == otUnknown, "Incorrect SValue type");
-        integer = nullptr;
-    }
-    type = rhs.type;
+    return operator = (SValue(rhs));
+}
+
+// Move assign, @rhs becomes unknown value
+SValue& SValue::operator = (SValue &&rhs) noexcept
+{
+    // @rhs can be owned by this value, e.g. x = x.getVariable().getParent(),
+    // so take it over first, the old value is freed by @tmp destructor
+    SValue tmp(std::move(rhs));
+    std::swap(type, tmp.type);
+    std::swap(memory, tmp.memory);
     return *this;
 }
 
