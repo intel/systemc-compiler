@@ -65,8 +65,6 @@ always_comb begin : run_core_thread_comb     // sct_initiator.h:266:5
     run_core_thread_func;
 end
 function void run_core_thread_func;
-    run_core_req_d_next = run_core_req_d;
-    run_put_req_d_next = run_put_req_d;
     run_put_req_d_next = run_put_req;
     run_core_req_d_next = !run_core_ready && run_core_req;
 endfunction
@@ -75,8 +73,8 @@ endfunction
 always_ff @(posedge run_clk or negedge run_nrst) 
 begin : run_core_thread_ff
     if ( ~run_nrst ) begin
-        run_put_req_d <= 0;
-        run_core_req_d <= 0;
+        run_put_req_d <= '0;
+        run_core_req_d <= '0;
     end
     else begin
         run_put_req_d <= run_put_req_d_next;
@@ -93,7 +91,7 @@ begin : run_req_control     // sct_initiator.h:253:5
     A = run_put_req != run_put_req_d;
     if (A)
     begin
-        run_core_req = 1;
+        run_core_req = 1'd1;
     end else begin
         run_core_req = run_core_req_d;
     end
@@ -108,7 +106,7 @@ begin : resp_ready_control     // sct_target.h:238:5
     A = resp_get_req != resp_get_req_d;
     if (A)
     begin
-        resp_core_ready = 1;
+        resp_core_ready = 1'd1;
     end else begin
         resp_core_ready = !resp_core_req_d;
     end
@@ -128,8 +126,6 @@ always_comb begin : resp_core_thread_comb     // sct_target.h:247:5
 end
 function void resp_core_thread_func;
     resp_core_data_d_next = resp_core_data_d;
-    resp_core_req_d_next = resp_core_req_d;
-    resp_get_req_d_next = resp_get_req_d;
     resp_get_req_d_next = resp_get_req;
     resp_core_req_d_next = !resp_core_ready || resp_core_req;
     if (resp_core_req && resp_core_ready)
@@ -142,9 +138,9 @@ endfunction
 always_ff @(posedge resp_clk or negedge resp_nrst) 
 begin : resp_core_thread_ff
     if ( ~resp_nrst ) begin
-        resp_get_req_d <= 0;
-        resp_core_req_d <= 0;
-        resp_core_data_d <= 0;
+        resp_get_req_d <= '0;
+        resp_core_req_d <= '0;
+        resp_core_data_d <= '0;
     end
     else begin
         resp_get_req_d <= resp_get_req_d_next;
@@ -181,16 +177,16 @@ function void init_thread_func;
 endfunction
 
 // Synchronous register update
-always_ff @(posedge clk or negedge nrst) 
+always_ff @(posedge run_clk or negedge nrst) 
 begin : init_thread_ff
     if ( ~nrst ) begin
-        flip <= 0;
+        flip <= '0;
         // Call reset_put() begin
-        run_put_req <= 0;
-        run_core_data <= 0;
+        run_put_req <= '0;
+        run_core_data <= '0;
         // Call reset_put() end
         // Call reset_get() begin
-        resp_get_req <= 0;
+        resp_get_req <= '0;
         // Call reset_get() end
     end
     else begin
@@ -298,7 +294,7 @@ begin : run_ready_control     // sct_target.h:238:5
     A = run_get_req_d;
     if (A)
     begin
-        run_core_ready = 1;
+        run_core_ready = 1'd1;
     end else begin
         run_core_ready = !run_core_req_d;
     end
@@ -318,8 +314,6 @@ always_comb begin : run_core_thread_comb     // sct_target.h:247:5
 end
 function void run_core_thread_func;
     run_core_data_d_next = run_core_data_d;
-    run_core_req_d_next = run_core_req_d;
-    run_get_req_d_next = run_get_req_d;
     run_get_req_d_next = run_get_req;
     run_core_req_d_next = !run_core_ready || run_core_req;
     if (run_core_req && run_core_ready)
@@ -332,9 +326,9 @@ endfunction
 always_ff @(posedge run_clk or negedge run_nrst) 
 begin : run_core_thread_ff
     if ( ~run_nrst ) begin
-        run_get_req_d <= 0;
-        run_core_req_d <= 0;
-        run_core_data_d <= 0;
+        run_get_req_d <= '0;
+        run_core_req_d <= '0;
+        run_core_data_d <= '0;
     end
     else begin
         run_get_req_d <= run_get_req_d_next;
@@ -377,9 +371,9 @@ begin : resp_req_control     // sct_initiator.h:253:5
     A = resp_put_req;
     if (A)
     begin
-        resp_core_req = 1;
+        resp_core_req = 1'd1;
     end else begin
-        resp_core_req = 0;
+        resp_core_req = '0;
     end
 end
 
@@ -396,7 +390,7 @@ begin : pipe_asyncProc     // sct_pipe.h:352:5
     logic [2:0] enableRegs;
     push = pipe_put_req;
     pop = pipe_get_req;
-    for (integer unsigned i = 0; i != 3; ++i)
+    for (int unsigned i = 0; i != 3; ++i)
     begin
         busyRegs[i] = pipe_busy_reg_d[i];
     end
@@ -404,32 +398,32 @@ begin : pipe_asyncProc     // sct_pipe.h:352:5
     dataReg = pipe_data_reg_d;
     if (!regFull && busyRegs[3 - 1])
     begin
-        busyRegs[3 - 1] = 0;
-        regFull = 1;
+        busyRegs[3 - 1] = '0;
+        regFull = 1'd1;
         dataReg = pipe_data_out;
     end
-    enableRegs = 0;
-    for (integer unsigned i_1 = 3 - 1; i_1 != 0; --i_1)
+    enableRegs = '0;
+    for (int unsigned i_1 = 3 - 1; i_1 != 0; --i_1)
     begin
         if (!busyRegs[i_1] && busyRegs[i_1 - 1])
         begin
-            busyRegs[i_1] = 1;
-            busyRegs[i_1 - 1] = 0;
-            enableRegs[i_1] = 1;
+            busyRegs[i_1] = 1'd1;
+            busyRegs[i_1 - 1] = '0;
+            enableRegs[i_1] = 1'd1;
         end
     end
     pipe_ready_push = !busyRegs[0];
     pipe_out_valid = regFull;
     if (push && !busyRegs[0])
     begin
-        busyRegs[0] = 1;
-        enableRegs[0] = 1;
+        busyRegs[0] = 1'd1;
+        enableRegs[0] = 1'd1;
     end
     if (!pipe_cthread_get && pop)
     begin
-        regFull = 0;
+        regFull = '0;
     end
-    for (integer unsigned i_2 = 0; i_2 != 3; ++i_2)
+    for (int unsigned i_2 = 0; i_2 != 3; ++i_2)
     begin
         pipe_busy_reg[i_2] = busyRegs[i_2];
     end
@@ -452,9 +446,7 @@ always_comb begin : pipe_syncProc_comb     // sct_pipe.h:396:5
 end
 function void pipe_syncProc_func;
     pipe_busy_reg_d_next = pipe_busy_reg_d;
-    pipe_data_reg_d_next = pipe_data_reg_d;
-    pipe_reg_full_d_next = pipe_reg_full_d;
-    for (integer unsigned i_1 = 0; i_1 != 3; ++i_1)
+    for (int unsigned i_1 = 0; i_1 != 3; ++i_1)
     begin
         pipe_busy_reg_d_next[i_1] = pipe_busy_reg[i_1];
     end
@@ -466,12 +458,12 @@ endfunction
 always_ff @(posedge pipe_clk or negedge pipe_nrst) 
 begin : pipe_syncProc_ff
     if ( ~pipe_nrst ) begin
-        for (integer unsigned i = 0; i != 3; ++i)
+        for (int unsigned i = 0; i != 3; ++i)
         begin
-            pipe_busy_reg_d[i] <= 0;
+            pipe_busy_reg_d[i] <= '0;
         end
-        pipe_reg_full_d <= 0;
-        pipe_data_reg_d <= 0;
+        pipe_reg_full_d <= '0;
+        pipe_data_reg_d <= '0;
     end
     else begin
         pipe_busy_reg_d <= pipe_busy_reg_d_next;
@@ -497,19 +489,19 @@ begin : methProc     // single_test.h:41:5
     logic [170:0] data_1;
     logic TMP_9;
     // Call reset_get() begin
-    run_get_req = 0;
+    run_get_req = '0;
     // Call reset_get() end
     // Call reset_put() begin
-    resp_put_req = 0;
-    resp_core_data = 0;
+    resp_put_req = '0;
+    resp_core_data = '0;
     // Call reset_put() end
     // Call reset() begin
     // Call reset_get() begin
-    pipe_get_req = 0;
+    pipe_get_req = '0;
     // Call reset_get() end
     // Call reset_put() begin
-    pipe_put_req = 0;
-    pipe_data_in = 0;
+    pipe_put_req = '0;
+    pipe_data_in = '0;
     // Call reset_put() end
     // Call reset() end
     // Call ready() begin
@@ -524,9 +516,9 @@ begin : methProc     // single_test.h:41:5
         A = (!run_core_ready || run_core_req);
         if (A)
         begin
-            run_get_req = 1;
+            run_get_req = 1'd1;
         end else begin
-            run_get_req = 0;
+            run_get_req = '0;
         end
         TMP_2 = run_core_data_out;
         // Call get() end
@@ -534,13 +526,13 @@ begin : methProc     // single_test.h:41:5
         // Call put() begin
         if (pipe_ready_push)
         begin
-            pipe_put_req = 1;
+            pipe_put_req = 1'd1;
             pipe_data_in = data;
             TMP_4 = 1;
         end else begin
-            pipe_put_req = 0;
-            pipe_data_in = 0;
-            TMP_4 = 0;
+            pipe_put_req = '0;
+            pipe_data_in = '0;
+            TMP_4 = '0;
         end
         // Call put() end
     end
@@ -555,9 +547,9 @@ begin : methProc     // single_test.h:41:5
         // Call get() begin
         if (pipe_out_valid)
         begin
-            pipe_get_req = 1;
+            pipe_get_req = 1'd1;
         end else begin
-            pipe_get_req = 0;
+            pipe_get_req = '0;
         end
         TMP_7 = pipe_data_reg;
         // Call get() end
@@ -569,9 +561,9 @@ begin : methProc     // single_test.h:41:5
             resp_core_data = data_1;
             TMP_9 = 1;
         end else begin
-            resp_put_req = 0;
-            resp_core_data = 0;
-            TMP_9 = 0;
+            resp_put_req = '0;
+            resp_core_data = '0;
+            TMP_9 = '0;
         end
         // Call put() end
     end
