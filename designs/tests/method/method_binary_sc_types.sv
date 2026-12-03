@@ -284,8 +284,8 @@ begin : tildaUnsignedT     // test_binary_sc_types.cpp:118:5
     mm = 6'd42;
     lm = 6'd42;
     sm = 6'd42;
-    i1 = 64'(~k_1);
-    i2 = 64'(~j);
+    i1 = ~k_1;
+    i2 = ~j;
     i3 = ~i;
     i1 = ~sm;
     i2 = 32'(~mm);
