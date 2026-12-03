@@ -65,10 +65,11 @@ protected:
         llvm::APSInt*   integer;    // RValue integer in state pair
         ScChannel*      channel;    // RValue channel in state pair
     };
-    
-    void free_members();
-    
-public: 
+
+    /// Take over value of @rhs, @this must not own any value
+    void take(SValue& rhs) noexcept;
+
+public:
     /// Create unknown value, pointer is @nullptr
     explicit SValue();
     
@@ -106,13 +107,17 @@ public:
     /// Copy constructor
     SValue(const SValue &rhs);
     
+    /// Move constructor
+    SValue(SValue &&rhs) noexcept;
+    
     /// Copy assign
     SValue& operator = (const SValue &rhs);
     
+    /// Move assign
+    SValue& operator = (SValue &&rhs) noexcept;
+    
     /// Destructor
-    ~SValue() {
-        free_members();
-    }
+    ~SValue();
     
     /// Clone this value in another parent and owner variable if required
     /// No clone for integer and channel, return this value instead
