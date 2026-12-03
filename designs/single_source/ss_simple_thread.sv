@@ -64,8 +64,6 @@ always_comb begin : run_core_thread_comb     // sct_initiator.h:266:5
     run_core_thread_func;
 end
 function void run_core_thread_func;
-    run_core_req_d_next = run_core_req_d;
-    run_put_req_d_next = run_put_req_d;
     run_put_req_d_next = run_put_req;
     run_core_req_d_next = !run_core_ready && run_core_req;
 endfunction
@@ -74,8 +72,8 @@ endfunction
 always_ff @(posedge run_clk or negedge run_nrst) 
 begin : run_core_thread_ff
     if ( ~run_nrst ) begin
-        run_put_req_d <= 0;
-        run_core_req_d <= 0;
+        run_put_req_d <= '0;
+        run_core_req_d <= '0;
     end
     else begin
         run_put_req_d <= run_put_req_d_next;
@@ -92,7 +90,7 @@ begin : run_req_control     // sct_initiator.h:253:5
     A = run_put_req != run_put_req_d;
     if (A)
     begin
-        run_core_req = 1;
+        run_core_req = 1'd1;
     end else begin
         run_core_req = run_core_req_d;
     end
@@ -107,7 +105,7 @@ begin : resp_ready_control     // sct_target.h:238:5
     A = resp_get_req != resp_get_req_d;
     if (A)
     begin
-        resp_core_ready = 1;
+        resp_core_ready = 1'd1;
     end else begin
         resp_core_ready = !resp_core_req_d;
     end
@@ -127,8 +125,6 @@ always_comb begin : resp_core_thread_comb     // sct_target.h:247:5
 end
 function void resp_core_thread_func;
     resp_core_data_d_next = resp_core_data_d;
-    resp_core_req_d_next = resp_core_req_d;
-    resp_get_req_d_next = resp_get_req_d;
     resp_get_req_d_next = resp_get_req;
     resp_core_req_d_next = !resp_core_ready || resp_core_req;
     if (resp_core_req && resp_core_ready)
@@ -141,9 +137,9 @@ endfunction
 always_ff @(posedge resp_clk or negedge resp_nrst) 
 begin : resp_core_thread_ff
     if ( ~resp_nrst ) begin
-        resp_get_req_d <= 0;
-        resp_core_req_d <= 0;
-        resp_core_data_d <= 0;
+        resp_get_req_d <= '0;
+        resp_core_req_d <= '0;
+        resp_core_data_d <= '0;
     end
     else begin
         resp_get_req_d <= resp_get_req_d_next;
@@ -208,7 +204,7 @@ function void init_thread_func;
     
     case (init_thread_PROC_STATE)
         0: begin
-            data = 42;
+            data = 6'd42;
             // Call put() begin
             if (run_always_ready || run_core_ready)
             begin
@@ -216,12 +212,12 @@ function void init_thread_func;
                 run_core_data_next = data;
                 TMP_0 = 1;
             end else begin
-                TMP_0 = 0;
+                TMP_0 = '0;
             end
             // Call put() end
             if (!TMP_0)
             begin
-                init_thread_PROC_STATE_next = 0; return;    // thread_test.h:97:30;
+                init_thread_PROC_STATE_next = '0; return;    // thread_test.h:97:30;
             end
             init_thread_PROC_STATE_next = 2; return;    // thread_test.h:99:9;
         end
@@ -234,7 +230,7 @@ function void init_thread_func;
                 resp_get_req_next = !resp_get_req;
                 TMP_1 = enable;
             end else begin
-                TMP_1 = 0;
+                TMP_1 = '0;
             end
             // Call get() end
             if (!TMP_1)
@@ -244,7 +240,7 @@ function void init_thread_func;
             init_thread_PROC_STATE_next = 4; return;    // thread_test.h:102:30;
         end
         4: begin
-            data = 43;
+            data = 6'd43;
             // Call put() begin
             if (run_always_ready || run_core_ready)
             begin
@@ -252,7 +248,7 @@ function void init_thread_func;
                 run_core_data_next = data;
                 TMP_2 = 1;
             end else begin
-                TMP_2 = 0;
+                TMP_2 = '0;
             end
             // Call put() end
             if (!TMP_2)
@@ -262,7 +258,7 @@ function void init_thread_func;
             init_thread_PROC_STATE_next = 6; return;    // thread_test.h:106:9;
         end
         6: begin
-            data = 44;
+            data = 6'd44;
             // Call put() begin
             if (run_always_ready || run_core_ready)
             begin
@@ -270,7 +266,7 @@ function void init_thread_func;
                 run_core_data_next = data;
                 TMP_3 = 1;
             end else begin
-                TMP_3 = 0;
+                TMP_3 = '0;
             end
             // Call put() end
             if (!TMP_3)
@@ -288,7 +284,7 @@ function void init_thread_func;
                 resp_get_req_next = !resp_get_req;
                 TMP_4 = enable;
             end else begin
-                TMP_4 = 0;
+                TMP_4 = '0;
             end
             // Call get() end
             if (!TMP_4)
@@ -306,7 +302,7 @@ function void init_thread_func;
                 resp_get_req_next = !resp_get_req;
                 TMP_5 = enable;
             end else begin
-                TMP_5 = 0;
+                TMP_5 = '0;
             end
             // Call get() end
             if (!TMP_5)
@@ -316,7 +312,7 @@ function void init_thread_func;
             init_thread_PROC_STATE_next = 12; return;    // thread_test.h:114:30;
         end
         12: begin
-            data = 45;
+            data = 6'd45;
             // Call put() begin
             if (run_always_ready || run_core_ready)
             begin
@@ -324,7 +320,7 @@ function void init_thread_func;
                 run_core_data_next = data;
                 TMP_6 = 1;
             end else begin
-                TMP_6 = 0;
+                TMP_6 = '0;
             end
             // Call put() end
             if (!TMP_6)
@@ -334,7 +330,7 @@ function void init_thread_func;
             init_thread_PROC_STATE_next = 14; return;    // thread_test.h:117:9;
         end
         14: begin
-            data = 46;
+            data = 6'd46;
             // Call put() begin
             if (run_always_ready || run_core_ready)
             begin
@@ -342,7 +338,7 @@ function void init_thread_func;
                 run_core_data_next = data;
                 TMP_7 = 1;
             end else begin
-                TMP_7 = 0;
+                TMP_7 = '0;
             end
             // Call put() end
             if (!TMP_7)
@@ -352,7 +348,7 @@ function void init_thread_func;
             init_thread_PROC_STATE_next = 16; return;    // thread_test.h:119:9;
         end
         16: begin
-            data = 47;
+            data = 6'd47;
             // Call put() begin
             if (run_always_ready || run_core_ready)
             begin
@@ -360,7 +356,7 @@ function void init_thread_func;
                 run_core_data_next = data;
                 TMP_8 = 1;
             end else begin
-                TMP_8 = 0;
+                TMP_8 = '0;
             end
             // Call put() end
             if (!TMP_8)
@@ -370,7 +366,7 @@ function void init_thread_func;
             init_thread_PROC_STATE_next = 18; return;    // thread_test.h:121:9;
         end
         18: begin
-            data = 48;
+            data = 6'd48;
             // Call put() begin
             if (run_always_ready || run_core_ready)
             begin
@@ -378,7 +374,7 @@ function void init_thread_func;
                 run_core_data_next = data;
                 TMP_9 = 1;
             end else begin
-                TMP_9 = 0;
+                TMP_9 = '0;
             end
             // Call put() end
             if (!TMP_9)
@@ -396,7 +392,7 @@ function void init_thread_func;
                 resp_get_req_next = !resp_get_req;
                 TMP_10 = enable;
             end else begin
-                TMP_10 = 0;
+                TMP_10 = '0;
             end
             // Call get() end
             if (!TMP_10)
@@ -414,7 +410,7 @@ function void init_thread_func;
                 resp_get_req_next = !resp_get_req;
                 TMP_11 = enable;
             end else begin
-                TMP_11 = 0;
+                TMP_11 = '0;
             end
             // Call get() end
             if (!TMP_11)
@@ -432,7 +428,7 @@ function void init_thread_func;
                 resp_get_req_next = !resp_get_req;
                 TMP_12 = enable;
             end else begin
-                TMP_12 = 0;
+                TMP_12 = '0;
             end
             // Call get() end
             if (!TMP_12)
@@ -450,7 +446,7 @@ function void init_thread_func;
                 resp_get_req_next = !resp_get_req;
                 TMP_13 = enable;
             end else begin
-                TMP_13 = 0;
+                TMP_13 = '0;
             end
             // Call get() end
             if (!TMP_13)
@@ -473,13 +469,13 @@ always_ff @(posedge run_clk or negedge nrst)
 begin : init_thread_ff
     if ( ~nrst ) begin
         // Call reset_put() begin
-        run_put_req <= 0;
-        run_core_data <= 0;
+        run_put_req <= '0;
+        run_core_data <= '0;
         // Call reset_put() end
         // Call reset_get() begin
-        resp_get_req <= 0;
+        resp_get_req <= '0;
         // Call reset_get() end
-        init_thread_PROC_STATE <= 0;    // thread_test.h:95:9;
+        init_thread_PROC_STATE <= '0;    // thread_test.h:95:9;
     end
     else begin
         run_put_req <= run_put_req_next;
@@ -576,7 +572,7 @@ begin : run_ready_control     // sct_target.h:238:5
     A = run_get_req != run_get_req_d;
     if (A)
     begin
-        run_core_ready = 1;
+        run_core_ready = 1'd1;
     end else begin
         run_core_ready = !run_core_req_d;
     end
@@ -596,8 +592,6 @@ always_comb begin : run_core_thread_comb     // sct_target.h:247:5
 end
 function void run_core_thread_func;
     run_core_data_d_next = run_core_data_d;
-    run_core_req_d_next = run_core_req_d;
-    run_get_req_d_next = run_get_req_d;
     run_get_req_d_next = run_get_req;
     run_core_req_d_next = !run_core_ready || run_core_req;
     if (run_core_req && run_core_ready)
@@ -610,9 +604,9 @@ endfunction
 always_ff @(posedge run_clk or negedge run_nrst) 
 begin : run_core_thread_ff
     if ( ~run_nrst ) begin
-        run_get_req_d <= 0;
-        run_core_req_d <= 0;
-        run_core_data_d <= 0;
+        run_get_req_d <= '0;
+        run_core_req_d <= '0;
+        run_core_data_d <= '0;
     end
     else begin
         run_get_req_d <= run_get_req_d_next;
@@ -668,9 +662,9 @@ endfunction
 always_ff @(posedge resp_clk or negedge resp_nrst) 
 begin : resp_sync_thread_ff
     if ( ~resp_nrst ) begin
-        resp_sync_req_d <= 0;
-        resp_put_req <= 0;
-        resp_core_data <= 0;
+        resp_sync_req_d <= '0;
+        resp_put_req <= '0;
+        resp_core_data <= '0;
     end
     else begin
         resp_sync_req_d <= resp_sync_req_d_next;
@@ -691,8 +685,6 @@ always_comb begin : resp_core_thread_comb     // sct_initiator.h:266:5
     resp_core_thread_func;
 end
 function void resp_core_thread_func;
-    resp_core_req_d_next = resp_core_req_d;
-    resp_put_req_d_next = resp_put_req_d;
     resp_put_req_d_next = resp_put_req;
     resp_core_req_d_next = !resp_core_ready && resp_core_req;
 endfunction
@@ -701,8 +693,8 @@ endfunction
 always_ff @(posedge resp_clk or negedge resp_nrst) 
 begin : resp_core_thread_ff
     if ( ~resp_nrst ) begin
-        resp_put_req_d <= 0;
-        resp_core_req_d <= 0;
+        resp_put_req_d <= '0;
+        resp_core_req_d <= '0;
     end
     else begin
         resp_put_req_d <= resp_put_req_d_next;
@@ -719,7 +711,7 @@ begin : resp_req_control     // sct_initiator.h:253:5
     A = resp_put_req != resp_put_req_d;
     if (A)
     begin
-        resp_core_req = 1;
+        resp_core_req = 1'd1;
     end else begin
         resp_core_req = resp_core_req_d;
     end
@@ -745,7 +737,6 @@ function void threadProc_func;
     logic [15:0] data;
     logic TMP_4;
     resp_sync_data_next = resp_sync_data;
-    resp_sync_req_next = resp_sync_req;
     run_get_req_next = run_get_req;
     // Call clear_put() begin
     resp_sync_req_next = resp_sync_req;
@@ -774,7 +765,7 @@ function void threadProc_func;
             resp_sync_data_next = data;
             TMP_4 = 1;
         end else begin
-            TMP_4 = 0;
+            TMP_4 = '0;
         end
         // Call put() end
     end
@@ -785,11 +776,11 @@ always_ff @(posedge run_clk or negedge nrst)
 begin : threadProc_ff
     if ( ~nrst ) begin
         // Call reset_get() begin
-        run_get_req <= 0;
+        run_get_req <= '0;
         // Call reset_get() end
         // Call reset_put() begin
-        resp_sync_req <= 0;
-        resp_sync_data <= 0;
+        resp_sync_req <= '0;
+        resp_sync_data <= '0;
         // Call reset_put() end
     end
     else begin

@@ -65,8 +65,6 @@ always_comb begin : run_core_thread_comb     // sct_initiator.h:266:5
     run_core_thread_func;
 end
 function void run_core_thread_func;
-    run_core_req_d_next = run_core_req_d;
-    run_put_req_d_next = run_put_req_d;
     run_put_req_d_next = run_put_req;
     run_core_req_d_next = !run_core_ready && run_core_req;
 endfunction
@@ -75,8 +73,8 @@ endfunction
 always_ff @(posedge run_clk or negedge run_nrst) 
 begin : run_core_thread_ff
     if ( ~run_nrst ) begin
-        run_put_req_d <= 0;
-        run_core_req_d <= 0;
+        run_put_req_d <= '0;
+        run_core_req_d <= '0;
     end
     else begin
         run_put_req_d <= run_put_req_d_next;
@@ -93,7 +91,7 @@ begin : run_req_control     // sct_initiator.h:253:5
     A = run_put_req != run_put_req_d;
     if (A)
     begin
-        run_core_req = 1;
+        run_core_req = 1'd1;
     end else begin
         run_core_req = run_core_req_d;
     end
@@ -108,7 +106,7 @@ begin : resp_ready_control     // sct_target.h:238:5
     A = resp_get_req != resp_get_req_d;
     if (A)
     begin
-        resp_core_ready = 1;
+        resp_core_ready = 1'd1;
     end else begin
         resp_core_ready = !resp_core_req_d;
     end
@@ -128,8 +126,6 @@ always_comb begin : resp_core_thread_comb     // sct_target.h:247:5
 end
 function void resp_core_thread_func;
     resp_core_data_d_next = resp_core_data_d;
-    resp_core_req_d_next = resp_core_req_d;
-    resp_get_req_d_next = resp_get_req_d;
     resp_get_req_d_next = resp_get_req;
     resp_core_req_d_next = !resp_core_ready || resp_core_req;
     if (resp_core_req && resp_core_ready)
@@ -142,9 +138,9 @@ endfunction
 always_ff @(posedge resp_clk or negedge resp_nrst) 
 begin : resp_core_thread_ff
     if ( ~resp_nrst ) begin
-        resp_get_req_d <= 0;
-        resp_core_req_d <= 0;
-        resp_core_data_d <= 0;
+        resp_get_req_d <= '0;
+        resp_core_req_d <= '0;
+        resp_core_data_d <= '0;
     end
     else begin
         resp_get_req_d <= resp_get_req_d_next;
@@ -203,8 +199,8 @@ function void init_thread_func;
     
     case (init_thread_PROC_STATE)
         0: begin
-            i_next = 0;
-            data = 42 + i_next;
+            i_next = '0;
+            data = 32'(6'd42 + i_next);
             // Call put() begin
             if (run_always_ready || run_core_ready)
             begin
@@ -212,7 +208,7 @@ function void init_thread_func;
                 run_core_data_next = data;
                 TMP_0 = 1;
             end else begin
-                TMP_0 = 0;
+                TMP_0 = '0;
             end
             // Call put() end
             if (!TMP_0)
@@ -222,7 +218,7 @@ function void init_thread_func;
             init_thread_PROC_STATE_next = 2; return;    // method_test.h:110:13;
         end
         1: begin
-            data = 42 + i_next;
+            data = 32'(6'd42 + i_next);
             // Call put() begin
             if (run_always_ready || run_core_ready)
             begin
@@ -230,7 +226,7 @@ function void init_thread_func;
                 run_core_data_next = data;
                 TMP_0 = 1;
             end else begin
-                TMP_0 = 0;
+                TMP_0 = '0;
             end
             // Call put() end
             if (!TMP_0)
@@ -243,7 +239,7 @@ function void init_thread_func;
             ++i_next;
             if (i_next < N)
             begin
-                data = 42 + i_next;
+                data = 32'(6'd42 + i_next);
                 // Call put() begin
                 if (run_always_ready || run_core_ready)
                 begin
@@ -251,7 +247,7 @@ function void init_thread_func;
                     run_core_data_next = data;
                     TMP_0 = 1;
                 end else begin
-                    TMP_0 = 0;
+                    TMP_0 = '0;
                 end
                 // Call put() end
                 if (!TMP_0)
@@ -260,7 +256,7 @@ function void init_thread_func;
                 end
                 init_thread_PROC_STATE_next = 2; return;    // method_test.h:110:13;
             end
-            i_next0 = 0;
+            i_next0 = '0;
             enable = 1;
             // Call get() begin
             A = (!resp_core_ready || resp_core_req);
@@ -269,7 +265,7 @@ function void init_thread_func;
                 resp_get_req_next = !resp_get_req;
                 TMP_1 = enable;
             end else begin
-                TMP_1 = 0;
+                TMP_1 = '0;
             end
             // Call get() end
             if (!TMP_1)
@@ -287,7 +283,7 @@ function void init_thread_func;
                 resp_get_req_next = !resp_get_req;
                 TMP_1 = enable;
             end else begin
-                TMP_1 = 0;
+                TMP_1 = '0;
             end
             // Call get() end
             if (!TMP_1)
@@ -308,7 +304,7 @@ function void init_thread_func;
                     resp_get_req_next = !resp_get_req;
                     TMP_1 = enable;
                 end else begin
-                    TMP_1 = 0;
+                    TMP_1 = '0;
                 end
                 // Call get() end
                 if (!TMP_1)
@@ -330,13 +326,13 @@ always_ff @(posedge run_clk or negedge nrst)
 begin : init_thread_ff
     if ( ~nrst ) begin
         // Call reset_put() begin
-        run_put_req <= 0;
-        run_core_data <= 0;
+        run_put_req <= '0;
+        run_core_data <= '0;
         // Call reset_put() end
         // Call reset_get() begin
-        resp_get_req <= 0;
+        resp_get_req <= '0;
         // Call reset_get() end
-        init_thread_PROC_STATE <= 0;    // method_test.h:106:9;
+        init_thread_PROC_STATE <= '0;    // method_test.h:106:9;
     end
     else begin
         run_put_req <= run_put_req_next;
@@ -450,7 +446,7 @@ begin : run_ready_control     // sct_target.h:238:5
     A = run_get_req_d;
     if (A)
     begin
-        run_core_ready = 1;
+        run_core_ready = 1'd1;
     end else begin
         run_core_ready = !run_core_req_d;
     end
@@ -470,8 +466,6 @@ always_comb begin : run_core_thread_comb     // sct_target.h:247:5
 end
 function void run_core_thread_func;
     run_core_data_d_next = run_core_data_d;
-    run_core_req_d_next = run_core_req_d;
-    run_get_req_d_next = run_get_req_d;
     run_get_req_d_next = run_get_req;
     run_core_req_d_next = !run_core_ready || run_core_req;
     if (run_core_req && run_core_ready)
@@ -484,9 +478,9 @@ endfunction
 always_ff @(posedge run_clk or negedge run_nrst) 
 begin : run_core_thread_ff
     if ( ~run_nrst ) begin
-        run_get_req_d <= 0;
-        run_core_req_d <= 0;
-        run_core_data_d <= 0;
+        run_get_req_d <= '0;
+        run_core_req_d <= '0;
+        run_core_data_d <= '0;
     end
     else begin
         run_get_req_d <= run_get_req_d_next;
@@ -529,17 +523,17 @@ begin : resp_req_control     // sct_initiator.h:253:5
     A = resp_put_req;
     if (A)
     begin
-        resp_core_req = 1;
+        resp_core_req = 1'd1;
     end else begin
-        resp_core_req = 0;
+        resp_core_req = '0;
     end
 end
 
 //------------------------------------------------------------------------------
-// Method process: fifo_asyncProc (sct_fifo.h:329:5) 
+// Method process: fifo_asyncProc (sct_fifo.h:328:5) 
 
 always_comb 
-begin : fifo_asyncProc     // sct_fifo.h:329:5
+begin : fifo_asyncProc     // sct_fifo.h:328:5
     logic outValid;
     logic readyPush;
     logic popIndx;
@@ -547,9 +541,9 @@ begin : fifo_asyncProc     // sct_fifo.h:329:5
     logic notFull;
     logic push;
     logic pop;
-    popIndx = 0;
-    notEmpty = fifo_element_num_d != 0;
-    notFull = fifo_element_num_d != 2;
+    popIndx = '0;
+    notEmpty = fifo_element_num_d != 1'd0;
+    notFull = fifo_element_num_d != 2'd2;
     push = fifo_put_req;
     pop = fifo_get_req;
     outValid = notEmpty;
@@ -566,17 +560,17 @@ begin : fifo_asyncProc     // sct_fifo.h:329:5
     fifo_element_num = fifo_element_num_d;
     if (pop && !push)
     begin
-        fifo_element_num = fifo_element_num_d - 1;
+        fifo_element_num = fifo_element_num_d - 1'd1;
     end else begin
         if (!pop && push)
         begin
-            fifo_element_num = fifo_element_num_d + 1;
+            fifo_element_num = fifo_element_num_d + 1'd1;
         end
     end
 end
 
 //------------------------------------------------------------------------------
-// Clocked THREAD: fifo_syncProc (sct_fifo.h:416:5) 
+// Clocked THREAD: fifo_syncProc (sct_fifo.h:415:5) 
 
 // Thread-local variables
 logic fifo_pop_indx_next;
@@ -585,26 +579,25 @@ logic [1:0] fifo_element_num_d_next;
 logic [15:0] fifo_buffer_next[2];
 
 // Next-state combinational logic
-always_comb begin : fifo_syncProc_comb     // sct_fifo.h:416:5
+always_comb begin : fifo_syncProc_comb     // sct_fifo.h:415:5
     fifo_syncProc_func;
 end
 function void fifo_syncProc_func;
     logic push;
     logic pop;
     fifo_buffer_next = fifo_buffer;
-    fifo_element_num_d_next = fifo_element_num_d;
     fifo_pop_indx_next = fifo_pop_indx;
     fifo_push_indx_next = fifo_push_indx;
     push = fifo_put_req;
     pop = fifo_get_req;
     if (pop)
     begin
-        fifo_pop_indx_next = (fifo_pop_indx == 2 - 1) ? 0 : fifo_pop_indx + 1;
+        fifo_pop_indx_next = (fifo_pop_indx == 3'(2'd2 - 1'd1)) ? 1'd0 : fifo_pop_indx + 1'd1;
     end
     if (push)
     begin
         fifo_buffer_next[fifo_push_indx] = fifo_data_in;
-        fifo_push_indx_next = (fifo_push_indx == 2 - 1) ? 0 : fifo_push_indx + 1;
+        fifo_push_indx_next = (fifo_push_indx == 3'(2'd2 - 1'd1)) ? 1'd0 : fifo_push_indx + 1'd1;
     end
     fifo_element_num_d_next = fifo_element_num;
 endfunction
@@ -613,10 +606,10 @@ endfunction
 always_ff @(posedge fifo_clk or negedge fifo_nrst) 
 begin : fifo_syncProc_ff
     if ( ~fifo_nrst ) begin
-        fifo_pop_indx <= 0;
-        fifo_push_indx <= 0;
-        fifo_element_num_d <= 0;
-        fifo_buffer[0] <= 0;
+        fifo_pop_indx <= '0;
+        fifo_push_indx <= '0;
+        fifo_element_num_d <= '0;
+        fifo_buffer[0] <= '0;
     end
     else begin
         fifo_pop_indx <= fifo_pop_indx_next;
@@ -638,11 +631,11 @@ begin : putMeth     // method_test.h:40:5
     logic [15:0] data;
     logic TMP_4;
     // Call reset_get() begin
-    run_get_req = 0;
+    run_get_req = '0;
     // Call reset_get() end
     // Call reset_put() begin
-    fifo_put_req = 0;
-    fifo_data_in = 0;
+    fifo_put_req = '0;
+    fifo_data_in = '0;
     // Call reset_put() end
     // Call request() begin
     TMP_0 = !run_core_ready || run_core_req;
@@ -656,9 +649,9 @@ begin : putMeth     // method_test.h:40:5
         A = (!run_core_ready || run_core_req);
         if (A)
         begin
-            run_get_req = 1;
+            run_get_req = 1'd1;
         end else begin
-            run_get_req = 0;
+            run_get_req = '0;
         end
         TMP_2 = run_core_data_out;
         // Call get() end
@@ -682,11 +675,11 @@ begin : getMeth     // method_test.h:53:5
     logic [15:0] data;
     logic TMP_4;
     // Call reset_put() begin
-    resp_put_req = 0;
-    resp_core_data = 0;
+    resp_put_req = '0;
+    resp_core_data = '0;
     // Call reset_put() end
     // Call reset_get() begin
-    fifo_get_req = 0;
+    fifo_get_req = '0;
     // Call reset_get() end
     // Call request() begin
     TMP_0 = fifo_out_valid;
@@ -708,9 +701,9 @@ begin : getMeth     // method_test.h:53:5
             resp_core_data = data;
             TMP_4 = 1;
         end else begin
-            resp_put_req = 0;
-            resp_core_data = 0;
-            TMP_4 = 0;
+            resp_put_req = '0;
+            resp_core_data = '0;
+            TMP_4 = '0;
         end
         // Call put() end
     end
