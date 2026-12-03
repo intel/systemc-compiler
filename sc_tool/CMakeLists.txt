@@ -164,7 +164,14 @@ target_include_directories(SCTool PUBLIC
 
 target_compile_definitions(SCTool PRIVATE SC_ELAB2_BUILD SC_BASE_VEC_DIGITS=8)
 
-target_compile_options(SCTool PRIVATE -fno-rtti)
+# Must match LLVM: classes derived from Clang classes need their typeinfo
+if (NOT LLVM_ENABLE_RTTI)
+    if (APPLE)
+        message(WARNING "LLVM built without RTTI: catching std exceptions "
+                        "by type in SCTool will not work on macOS")
+    endif()
+    target_compile_options(SCTool PRIVATE -fno-rtti)
+endif()
 
 add_dependencies(SCTool systemcPCH)
 
