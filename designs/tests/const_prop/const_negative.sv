@@ -219,7 +219,7 @@ begin : assign_proc     // test_const_negative.cpp:74:5
         assert (j_6 == neg_val_6) else $error("Assertion failed at test_const_negative.cpp:24:20>");
     `endif // INTEL_SVA_OFF
     // Call assign() end
-    neg_val_7 = 32'hFFFFFFD6;
+    neg_val_7 = 33'shFFFFFFD6;
     // Call assign_unsigned() begin
     j_7 = C2;
     `ifndef INTEL_SVA_OFF

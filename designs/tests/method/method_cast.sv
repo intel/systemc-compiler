@@ -93,8 +93,8 @@ begin : literals     // test_cast.cpp:78:5
     bres = 12;
     bres = -5'sd12;
     bres = -5'sd12;
-    bres = 33'h100000001;
-    bres = 33'h100000001;
+    bres = 34'sh100000001;
+    bres = 34'sh100000001;
     bres = -34'sh100000001;
     bres = -34'sh100000001;
     bres = 64'sh4000000000000000 + 4'sd4;
@@ -642,7 +642,7 @@ begin : binary_comparison_neg     // test_cast.cpp:455:5
     `ifndef INTEL_SVA_OFF
         assert (b_1) else $error("Assertion failed at test_cast.cpp:73:24>");
     `endif // INTEL_SVA_OFF
-    b_1 = signed'({1'b0, u}) == 32'hFFFFFFFC;
+    b_1 = signed'({1'b0, u}) == 33'shFFFFFFFC;
     `ifndef INTEL_SVA_OFF
         assert (b_1) else $error("Assertion failed at test_cast.cpp:73:24>");
     `endif // INTEL_SVA_OFF
@@ -682,7 +682,7 @@ begin : binary_shift_liter_issue85     // test_cast.cpp:538:5
     res = res | (32'(32'd1 <<< 3));
     res = res | (32'(32'd1 <<< 3));
     res = res | (7'(4'd1 <<< 3));
-    res = res | (8'(5'd1 <<< 3));
+    res = res | (8'(5'sd1 <<< 3));
     res = 1'd1 <<< 3;
     b_1 = res == 4'd8;
     `ifndef INTEL_SVA_OFF
@@ -1049,7 +1049,7 @@ begin : unsigned_binary_overflow     // test_cast.cpp:918:5
     res = 64'(i + ll);
     res = 32'(i + u);
     `ifndef INTEL_SVA_OFF
-        assert (res == 32'hFFFFFFFF) else $error("Assertion failed at test_cast.cpp:73:24>");
+        assert (res == 33'shFFFFFFFF) else $error("Assertion failed at test_cast.cpp:73:24>");
     `endif // INTEL_SVA_OFF
     res = 32'(4'd10 - u);
     res = 32'(32'(i + u) + 7'd100);
@@ -1205,10 +1205,10 @@ begin : var_cpp_type_cast     // test_cast.cpp:1044:5
         assert (i == 32'hCCCCDDEE) else $error("Assertion failed at test_cast.cpp:73:24>");
     `endif // INTEL_SVA_OFF
     `ifndef INTEL_SVA_OFF
-        assert (signed'({1'b0, s_1}) == 'hDDEE) else $error("Assertion failed at test_cast.cpp:73:24>");
+        assert (signed'({1'b0, s_1}) == 17'shDDEE) else $error("Assertion failed at test_cast.cpp:73:24>");
     `endif // INTEL_SVA_OFF
     `ifndef INTEL_SVA_OFF
-        assert (signed'({1'b0, c_1}) == 'hEE) else $error("Assertion failed at test_cast.cpp:73:24>");
+        assert (signed'({1'b0, c_1}) == 9'shEE) else $error("Assertion failed at test_cast.cpp:73:24>");
     `endif // INTEL_SVA_OFF
 end
 

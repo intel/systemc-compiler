@@ -103,7 +103,7 @@ begin : testMeth     // test_use_def_arr.cpp:181:5
     integer ss_b;
     logic TMP_0_a;
     integer TMP_0_b;
-    ss_b = 'h43;
+    ss_b = 8'sh43;
     sim_a = TMP_0_a; sim_b = TMP_0_b;
 end
 
@@ -119,11 +119,11 @@ begin : clearMeth     // test_use_def_arr.cpp:189:5
     integer as_b[3];
     i = s;
     ss_a = sim_a; ss_b = sim_b;
-    ss_b = 'h41;
+    ss_b = 8'sh41;
     as_a[1] = ss_a; as_b[1] = ss_b;
     as_a[1] = sim_a; as_b[1] = sim_b;
     ss_a = 1'd1;
-    ss_b = 'h43;
+    ss_b = 8'sh43;
     as_a[2] = ss_a; as_b[2] = ss_b;
     as_a[i] = sim_a; as_b[i] = sim_b;
 end
@@ -143,10 +143,10 @@ begin : clearArrMeth     // test_use_def_arr.cpp:217:5
     ss_b = '0;
     ss_c[0] = 0; ss_c[1] = 0; ss_c[2] = 0;
     ss_b = aim_b; ss_c = aim_c;
-    ss_b = 'h41;
+    ss_b = 8'sh41;
     as_b[1] = ss_b; as_c[1] = ss_c;
     as_b[1] = aim_b; as_c[1] = aim_c;
-    ss_b = 'h43;
+    ss_b = 8'sh43;
     ss_c[0] = 4;
     as_b[2] = ss_b; as_c[2] = ss_c;
     as_c[2][2] = 42;
@@ -210,11 +210,11 @@ begin : recRefMeth     // test_use_def_arr.cpp:319:5
     integer rr_b;
     ll1_a = ss_a; ll1_b = ss_b;
     ll2_a = ss_a; ll2_b = ss_b;
-    ss_b = 'h43;
-    ss_b = 'h44;
+    ss_b = 8'sh43;
+    ss_b = 8'sh44;
     ss_a = sim_a; ss_b = sim_b;
     rr_a = 1'd1;
-    rr_b = 'h45;
+    rr_b = 8'sh45;
     ss_a = rr_a; ss_b = rr_b;
 end
 

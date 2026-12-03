@@ -508,9 +508,9 @@ begin : logic_bitwise_literal     // test_binary.cpp:414:5
     integer unsigned uu;
     logic signed [63:0] j;
     logic [99:0] z;
-    i = 'h123;
+    i = 10'sh123;
     uu = 2'd3;
-    j = 41'h12300000005;
+    j = 42'sh12300000005;
     z = '0;
     z = i | 7'sh24;
     `ifndef INTEL_SVA_OFF
@@ -836,7 +836,7 @@ begin : sc_fp_bitwise_fns     // test_binary.cpp:587:5
     u11 = u2 | u3;
     u12 = u2 ^ u3;
     // Call sc_fp_bitwise_fns_types() end
-    par1_1 = 13'd15; par2_1 = 12'd11; par3_1 = 12'd2; par4_1 = 12'd22; par5_1 = 10'd40; par6_1 = 12'd44; par7_1 = 32'd24;
+    par1_1 = 13'sd15; par2_1 = 12'sd11; par3_1 = 12'sd2; par4_1 = 12'sd22; par5_1 = 10'sd40; par6_1 = 12'sd44; par7_1 = 32'sd24;
     // Call sc_fp_bitwise_fns_types() begin
     B_1 = par1_1;
     C_1 = par2_1;
@@ -859,7 +859,7 @@ begin : sc_fp_bitwise_fns     // test_binary.cpp:587:5
     u11_1 = u2_1 | u3_1;
     u12_1 = u2_1 ^ u3_1;
     // Call sc_fp_bitwise_fns_types() end
-    par1_2 = 12'd5; par2_2 = 12'd1; par3_2 = 12'd3; par4_2 = 12'd12; par5_2 = 10'd90; par6_2 = 12'd64; par7_2 = 32'd14;
+    par1_2 = 12'sd5; par2_2 = 12'sd1; par3_2 = 12'sd3; par4_2 = 12'sd12; par5_2 = 10'sd90; par6_2 = 12'sd64; par7_2 = 32'sd14;
     // Call sc_fp_bitwise_fns_types() begin
     B_2 = par1_2;
     C_2 = par2_2;

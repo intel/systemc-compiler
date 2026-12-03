@@ -246,7 +246,7 @@ function void negative_cost_ref3_func;
     
     case (negative_cost_ref3_PROC_STATE)
         0: begin
-            y = ~4'd5;
+            y = ~4'sd5;
             // Call cref3() begin
             l_next0 = 1;
             negative_cost_ref3_PROC_STATE_next = 1; return;    // test_const_remove.cpp:170:9;
@@ -267,7 +267,7 @@ function void negative_cost_ref3_func;
             l_next = l_next + NARR[2];
             s3_next = l_next;
             // Call cref3() end
-            y = ~4'd5;
+            y = ~4'sd5;
             // Call cref3() begin
             l_next0 = 1;
             negative_cost_ref3_PROC_STATE_next = 1; return;    // test_const_remove.cpp:170:9;

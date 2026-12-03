@@ -49,7 +49,8 @@ enum class CastSign : char {
     UCAST = 1, 
     SCAST = 2,  // original signed cast added in ImplicitCast operator
     SACAST = 3, // artificially signed cast added in VerilogWriter, signed+1bit
-    BCAST = 4   // cast from @bool to @int, used in @bool comparison
+    BCAST = 4,  // cast from @bool to @int, used in @bool comparison
+    SLCAST = 5  // signed C++ type literal, signed if sized/based form used
 };
 
 enum class ExprSign : char {

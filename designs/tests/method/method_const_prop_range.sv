@@ -146,31 +146,31 @@ end
 always_comb 
 begin : concatConstProp     // test_const_prop_range.cpp:117:5
     `ifndef INTEL_SVA_OFF
-        assert ({3'h3, 4'hA} == 'h3A) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
+        assert ({3'h3, 4'hA} == 7'sh3A) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
     `endif // INTEL_SVA_OFF
     `ifndef INTEL_SVA_OFF
-        assert ({3'hA, 4'h28} == 'h28) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
+        assert ({3'hA, 4'h28} == 7'sh28) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
     `endif // INTEL_SVA_OFF
     `ifndef INTEL_SVA_OFF
-        assert ({9'h1AB, 4'h2} == 'h1AB2) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
+        assert ({9'h1AB, 4'h2} == 14'sh1AB2) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
     `endif // INTEL_SVA_OFF
     `ifndef INTEL_SVA_OFF
-        assert ({4'h3, 3'h2} == 'h1A) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
+        assert ({4'sh3, 3'h2} == 6'sh1A) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
     `endif // INTEL_SVA_OFF
     `ifndef INTEL_SVA_OFF
-        assert ({4'h3, 3'h2} == 'h1A) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
+        assert ({4'sh3, 3'sh2} == 6'sh1A) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
     `endif // INTEL_SVA_OFF
     `ifndef INTEL_SVA_OFF
-        assert ({4'hA, 4'hB} == 'hAB) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
+        assert ({4'hA, 4'hB} == 9'shAB) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
     `endif // INTEL_SVA_OFF
     `ifndef INTEL_SVA_OFF
-        assert ({4'hA, 4'hB, 4'hC} == 'hABC) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
+        assert ({4'hA, 4'hB, 4'hC} == 13'shABC) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
     `endif // INTEL_SVA_OFF
     `ifndef INTEL_SVA_OFF
-        assert ({4'hA, 4'hB, 4'hC} == 'hABC) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
+        assert ({4'hA, 4'hB, 4'hC} == 13'shABC) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
     `endif // INTEL_SVA_OFF
     `ifndef INTEL_SVA_OFF
-        assert ({4'hA, 4'hB, 4'hC, 4'hD} == 'hABCD) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
+        assert ({4'hA, 4'hB, 4'hC, 4'hD} == 17'shABCD) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
     `endif // INTEL_SVA_OFF
 end
 
@@ -185,20 +185,20 @@ begin : concatConstPropRHS     // test_const_prop_range.cpp:133:5
     logic [7:0] t;
     logic [11:0] t2;
     x = '0;
-    x = 'hB;
+    x = 5'shB;
     y = 2'h2;
     `ifndef INTEL_SVA_OFF
-        assert ({y, x} == 'h2B) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
+        assert ({y, x} == 7'sh2B) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
     `endif // INTEL_SVA_OFF
     `ifndef INTEL_SVA_OFF
-        assert ({x, y} == 'h162) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
+        assert ({x, y} == 10'sh162) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
     `endif // INTEL_SVA_OFF
     z = 3;
     `ifndef INTEL_SVA_OFF
-        assert ({z, x} == 'h3B) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
+        assert ({z, x} == 7'sh3B) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
     `endif // INTEL_SVA_OFF
     `ifndef INTEL_SVA_OFF
-        assert ({z, x} == 'h3B) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
+        assert ({z, x} == 7'sh3B) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
     `endif // INTEL_SVA_OFF
     t = {y, x};
     `ifndef INTEL_SVA_OFF
@@ -213,7 +213,7 @@ begin : concatConstPropRHS     // test_const_prop_range.cpp:133:5
         assert (t2 == 12'hB2A) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
     `endif // INTEL_SVA_OFF
     `ifndef INTEL_SVA_OFF
-        assert ({8'hCD, t2} == 'hCDB2A) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
+        assert ({8'hCD, t2} == 21'shCDB2A) else $error("Assertion failed at test_const_prop_range.cpp:31:24>");
     `endif // INTEL_SVA_OFF
 end
 
