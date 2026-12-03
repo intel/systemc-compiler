@@ -50,22 +50,7 @@ echo "Build mode = $BUILD_TYPE"
 
 WGET="wget --timeout=60 --tries=10 --connect-timeout=30 --no-check-certificate --no-clobber"
 
-echo "Downloading and building Protobuf at $ICSC_HOME/build_deps..."
-cd $ICSC_HOME
-mkdir -p build_deps
-
-# ################################################################################
-# Download, unpack, build, install Protobuf
-cd $ICSC_HOME/build_deps
-${WGET} https://github.com/protocolbuffers/protobuf/archive/v3.19.4.tar.gz
-tar -xkf v3.19.4.tar.gz
-(
-    mkdir -p protobuf_build
-    cmake -S protobuf-3.19.4/cmake/ -B protobuf_build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$ICSC_HOME \
-                    -DBUILD_SHARED_LIBS=ON -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_CXX_STANDARD=20 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
-    make -C protobuf_build -j12
-    make -C protobuf_build install
-)
+mkdir -p $ICSC_HOME/build_deps
 
 # ################################################################################
 # Clang and LLVM: use an existing LLVM 20+ install (Homebrew llvm@23 by default)

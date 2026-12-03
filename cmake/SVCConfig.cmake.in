@@ -24,6 +24,9 @@ include(CMakeFindDependencyMacro)
   endif (NOT CMAKE_USE_PTHREADS_INIT)
 # endif (@CMAKE_USE_PTHREADS_INIT@)
 
+# Protobuf installed together with ICSC, required for sc_elab_proto
+find_dependency (protobuf CONFIG)
+
 # Contains includes and options for each used library (SystemC, ScTool, SysCRTTI)
 include ("${CMAKE_CURRENT_LIST_DIR}/SVCTargets.cmake")
 include ("${CMAKE_CURRENT_LIST_DIR}/svc_target.cmake")
