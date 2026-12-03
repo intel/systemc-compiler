@@ -216,7 +216,7 @@ begin : type_conv     // test_explicit_type_conv.cpp:45:5
     logic [15:0] A_27;
     logic signed [31:0] B_27;
     logic signed [31:0] C_27;
-    par1 = 32'd10; par2 = 32'd0; par3 = 32'd10;
+    par1 = 32'sd10; par2 = 32'd0; par3 = 32'd10;
     // Call type_conv_fn() begin
     A = par1;
     B = par2;
@@ -224,7 +224,7 @@ begin : type_conv     // test_explicit_type_conv.cpp:45:5
     B = 32'(A);
     C = B;
     // Call type_conv_fn() end
-    par1_1 = 32'd21312; par2_1 = 32'd0; par3_1 = 32'd21312;
+    par1_1 = 32'sd21312; par2_1 = 32'd0; par3_1 = 32'd21312;
     // Call type_conv_fn() begin
     A_1 = par1_1;
     B_1 = par2_1;
@@ -232,21 +232,21 @@ begin : type_conv     // test_explicit_type_conv.cpp:45:5
     B_1 = 32'(A_1);
     C_1 = B_1;
     // Call type_conv_fn() end
-    par1_2 = 32'd10; par2_2 = 0; par3_2 = 10;
+    par1_2 = 32'sd10; par2_2 = 0; par3_2 = 10;
     // Call type_conv_fn() begin
     A_2 = par1_2;
     B_2 = par2_2;
     B_2 = 32'(A_2);
     C_2 = B_2;
     // Call type_conv_fn() end
-    par1_3 = 32'd10; par2_3 = 0; par3_3 = 10;
+    par1_3 = 32'sd10; par2_3 = 0; par3_3 = 10;
     // Call type_conv_fn() begin
     A_3 = par1_3;
     B_3 = par2_3;
     B_3 = 64'(A_3);
     C_3 = B_3;
     // Call type_conv_fn() end
-    par1_4 = 32'd10; par2_4 = 0; par3_4 = 10;
+    par1_4 = 32'sd10; par2_4 = 0; par3_4 = 10;
     // Call type_conv_fn() begin
     A_4 = par1_4;
     B_4 = par2_4;
@@ -301,7 +301,7 @@ begin : type_conv     // test_explicit_type_conv.cpp:45:5
     B_10 = 32'(A_10);
     C_10 = B_10;
     // Call type_conv_fn() end
-    par1_11 = 32'd10; par2_11 = 32'd0; par3_11 = 32'd10;
+    par1_11 = 32'd10; par2_11 = 32'd0; par3_11 = 32'sd10;
     // Call type_conv_fn() begin
     A_11 = par1_11;
     B_11 = par2_11;
@@ -309,7 +309,7 @@ begin : type_conv     // test_explicit_type_conv.cpp:45:5
     B_11 = 32'(A_11);
     C_11 = B_11;
     // Call type_conv_fn() end
-    par1_12 = 32'd21312; par2_12 = 32'd0; par3_12 = 32'd21312;
+    par1_12 = 32'd21312; par2_12 = 32'd0; par3_12 = 32'sd21312;
     // Call type_conv_fn() begin
     A_12 = par1_12;
     B_12 = par2_12;
@@ -386,7 +386,7 @@ begin : type_conv     // test_explicit_type_conv.cpp:45:5
     B_21 = 32'(A_21);
     C_21 = B_21;
     // Call type_conv_fn() end
-    par1_22 = 10; par2_22 = 32'd0; par3_22 = 32'd10;
+    par1_22 = 10; par2_22 = 32'd0; par3_22 = 32'sd10;
     // Call type_conv_fn() begin
     A_22 = par1_22;
     B_22 = par2_22;
@@ -394,7 +394,7 @@ begin : type_conv     // test_explicit_type_conv.cpp:45:5
     B_22 = 32'(A_22);
     C_22 = B_22;
     // Call type_conv_fn() end
-    par1_23 = 10; par2_23 = 32'd0; par3_23 = 32'd10;
+    par1_23 = 10; par2_23 = 32'd0; par3_23 = 32'sd10;
     // Call type_conv_fn() begin
     A_23 = par1_23;
     B_23 = par2_23;
@@ -402,7 +402,7 @@ begin : type_conv     // test_explicit_type_conv.cpp:45:5
     B_23 = 32'(A_23);
     C_23 = B_23;
     // Call type_conv_fn() end
-    par1_24 = 10; par2_24 = 32'd0; par3_24 = 32'd10;
+    par1_24 = 10; par2_24 = 32'd0; par3_24 = 32'sd10;
     // Call type_conv_fn() begin
     A_24 = par1_24;
     B_24 = par2_24;
@@ -410,7 +410,7 @@ begin : type_conv     // test_explicit_type_conv.cpp:45:5
     B_24 = 32'(A_24);
     C_24 = B_24;
     // Call type_conv_fn() end
-    par1_25 = 10; par2_25 = 32'd0; par3_25 = 32'd10;
+    par1_25 = 10; par2_25 = 32'd0; par3_25 = 32'sd10;
     // Call type_conv_fn() begin
     A_25 = par1_25;
     B_25 = par2_25;
@@ -418,7 +418,7 @@ begin : type_conv     // test_explicit_type_conv.cpp:45:5
     B_25 = 32'(A_25);
     C_25 = B_25;
     // Call type_conv_fn() end
-    par1_26 = 10; par2_26 = 32'd0; par3_26 = 32'd10;
+    par1_26 = 10; par2_26 = 32'd0; par3_26 = 32'sd10;
     // Call type_conv_fn() begin
     A_26 = par1_26;
     B_26 = par2_26;
@@ -426,7 +426,7 @@ begin : type_conv     // test_explicit_type_conv.cpp:45:5
     B_26 = 32'(A_26);
     C_26 = B_26;
     // Call type_conv_fn() end
-    par1_27 = 10; par2_27 = 32'd0; par3_27 = 32'd10;
+    par1_27 = 10; par2_27 = 32'd0; par3_27 = 32'sd10;
     // Call type_conv_fn() begin
     A_27 = par1_27;
     B_27 = par2_27;

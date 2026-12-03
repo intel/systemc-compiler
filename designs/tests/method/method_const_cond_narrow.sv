@@ -149,7 +149,7 @@ begin : comp_narrow_var_big_pos     // test_const_cond_narrow.cpp:158:5
     a = bs;
     C = 66'd1 <<< 65;
     b = bt;
-    D = -(67'd1 <<< 65);
+    D = -(67'sd1 <<< 65);
     if (0)
     begin
     end else begin

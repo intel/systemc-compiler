@@ -289,8 +289,8 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     isSigned = 1;
     // Call run_opers() begin
     // Call pos_compound() begin
-    a = 'h11;
-    b = 'h22;
+    a = 6'sh11;
+    b = 7'sh22;
     b = b + a;
     `ifndef INTEL_SVA_OFF
         assert (b == 7'sh33) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
@@ -489,7 +489,7 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, b_4}) == 6'sh19) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
-    b_4 = b_4 ^ 'h10;
+    b_4 = b_4 ^ 6'sh10;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, b_4}) == 5'sh9) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
@@ -531,7 +531,7 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, b_5}) == 6'sh19) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
-    b_5 = b_5 ^ 'h10;
+    b_5 = b_5 ^ 6'sh10;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, b_5}) == 5'sh9) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
@@ -573,7 +573,7 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, b_6}) == 6'sh19) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
-    b_6 = b_6 ^ 'h10;
+    b_6 = b_6 ^ 6'sh10;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, b_6}) == 5'sh9) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
@@ -585,8 +585,8 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     isSigned_6 = 1;
     // Call run_opers() begin
     // Call pos_compound() begin
-    a_7 = 'h11;
-    b_7 = 'h22;
+    a_7 = 6'sh11;
+    b_7 = 7'sh22;
     b_7 = b_7 + a_7;
     `ifndef INTEL_SVA_OFF
         assert (b_7 == 7'sh33) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
@@ -671,8 +671,8 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     isSigned_7 = 1;
     // Call run_opers() begin
     // Call pos_compound() begin
-    a_9 = 'h11;
-    b_9 = 'h22;
+    a_9 = 6'sh11;
+    b_9 = 7'sh22;
     b_9 = b_9 + a_9;
     `ifndef INTEL_SVA_OFF
         assert (b_9 == 7'sh33) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
@@ -757,8 +757,8 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     isSigned_8 = 1;
     // Call run_opers() begin
     // Call pos_compound() begin
-    a_11 = 'h11;
-    b_11 = 'h22;
+    a_11 = 6'sh11;
+    b_11 = 7'sh22;
     b_11 = b_11 + a_11;
     `ifndef INTEL_SVA_OFF
         assert (b_11 == 7'sh33) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
@@ -843,8 +843,8 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     isSigned_9 = 1;
     // Call run_opers() begin
     // Call pos_compound() begin
-    a_13 = 'h11;
-    b_13 = 'h22;
+    a_13 = 6'sh11;
+    b_13 = 7'sh22;
     b_13 = b_13 + a_13;
     `ifndef INTEL_SVA_OFF
         assert (b_13 == 7'sh33) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
@@ -929,19 +929,19 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     isSigned_10 = 1;
     // Call run_opers() begin
     // Call pos_compound() begin
-    a_15 = 'h11;
-    b_15 = 'h22;
+    a_15 = 6'sh11;
+    b_15 = 7'sh22;
     b_15 = b_15 + a_15;
     `ifndef INTEL_SVA_OFF
-        assert (b_15 == 'h33) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
+        assert (b_15 == 7'sh33) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
     b_15 = b_15 - a_15;
     `ifndef INTEL_SVA_OFF
-        assert (b_15 == 'h22) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
+        assert (b_15 == 7'sh22) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
     b_15 = b_15 * 3'sd2;
     `ifndef INTEL_SVA_OFF
-        assert (b_15 == 'h44) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
+        assert (b_15 == 8'sh44) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
     b_15 = b_15 / a_15;
     `ifndef INTEL_SVA_OFF
@@ -949,19 +949,19 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     `endif // INTEL_SVA_OFF
     b_15 = b_15 << (32'(a_15 - 5'shF));
     `ifndef INTEL_SVA_OFF
-        assert (b_15 == 'h10) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
+        assert (b_15 == 6'sh10) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
     b_15 = b_15 + (32'(3'sd2 * a_15));
     `ifndef INTEL_SVA_OFF
-        assert (b_15 == 'h32) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
+        assert (b_15 == 7'sh32) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
     b_15 = b_15 >> 1;
     `ifndef INTEL_SVA_OFF
-        assert (b_15 == 'h19) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
+        assert (b_15 == 6'sh19) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
     b_15 = b_15 ^ 6'sh10;
     `ifndef INTEL_SVA_OFF
-        assert (b_15 == 'h9) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
+        assert (b_15 == 5'sh9) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
     // Call pos_compound() end
     if (1)
@@ -991,23 +991,23 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
         `endif // INTEL_SVA_OFF
         b_16 = b_16 / (-2'sd1);
         `ifndef INTEL_SVA_OFF
-            assert (b_16 == 'h11) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
+            assert (b_16 == 6'sh11) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
         `endif // INTEL_SVA_OFF
         b_16 = b_16 << 2;
         `ifndef INTEL_SVA_OFF
-            assert (b_16 == 'h44) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
+            assert (b_16 == 8'sh44) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
         `endif // INTEL_SVA_OFF
         b_16 = b_16 >> 1;
         `ifndef INTEL_SVA_OFF
-            assert (b_16 == 'h22) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
+            assert (b_16 == 7'sh22) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
         `endif // INTEL_SVA_OFF
         b_16 = b_16 & 7'sh20;
         `ifndef INTEL_SVA_OFF
-            assert (b_16 == 'h20) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
+            assert (b_16 == 7'sh20) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
         `endif // INTEL_SVA_OFF
         b_16 = b_16 | 3'sh2;
         `ifndef INTEL_SVA_OFF
-            assert (b_16 == 'h22) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
+            assert (b_16 == 7'sh22) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
         `endif // INTEL_SVA_OFF
         // Call neg_compound() end
     end
@@ -1185,7 +1185,7 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     isSigned_14 = 0;
     // Call run_opers() begin
     // Call pos_compound() begin
-    a_21 = 'h11;
+    a_21 = 6'sh11;
     b_21 = 6'h22;
     b_21 = b_21 + a_21;
     `ifndef INTEL_SVA_OFF
@@ -1311,8 +1311,8 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     isSigned_17 = 1;
     // Call run_opers() begin
     // Call pos_compound() begin
-    a_24 = 'h11;
-    b_24 = 'h22;
+    a_24 = 6'sh11;
+    b_24 = 7'sh22;
     b_24 = b_24 + a_24;
     `ifndef INTEL_SVA_OFF
         assert (b_24 == 7'sh33) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
@@ -1398,7 +1398,7 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     // Call run_opers() begin
     // Call pos_compound() begin
     a_26 = 5'h11;
-    b_26 = 'h22;
+    b_26 = 7'sh22;
     b_26 = b_26 + signed'({1'b0, a_26});
     `ifndef INTEL_SVA_OFF
         assert (b_26 == 7'sh33) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
@@ -1439,7 +1439,7 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     isSigned_19 = 0;
     // Call run_opers() begin
     // Call pos_compound() begin
-    a_27 = 'h11;
+    a_27 = 6'sh11;
     b_27 = 6'h22;
     b_27 = b_27 + a_27;
     `ifndef INTEL_SVA_OFF
@@ -1469,7 +1469,7 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, b_27}) == 6'sh19) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
-    b_27 = b_27 ^ 'h10;
+    b_27 = b_27 ^ 6'sh10;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, b_27}) == 5'sh9) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
@@ -1481,8 +1481,8 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     isSigned_20 = 1;
     // Call run_opers() begin
     // Call pos_compound() begin
-    a_28 = 'h11;
-    b_28 = 'h22;
+    a_28 = 6'sh11;
+    b_28 = 7'sh22;
     b_28 = b_28 + a_28;
     `ifndef INTEL_SVA_OFF
         assert (b_28 == 7'sh33) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
@@ -1597,7 +1597,7 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, b_30}) == 6'sh19) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
-    b_30 = b_30 ^ 'h10;
+    b_30 = b_30 ^ 6'sh10;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, b_30}) == 5'sh9) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
@@ -1609,8 +1609,8 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     isSigned_22 = 1;
     // Call run_opers() begin
     // Call pos_compound() begin
-    a_31 = 'h11;
-    b_31 = 'h22;
+    a_31 = 6'sh11;
+    b_31 = 7'sh22;
     b_31 = b_31 + a_31;
     `ifndef INTEL_SVA_OFF
         assert (b_31 == 7'sh33) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
@@ -1725,7 +1725,7 @@ begin : liter_extend_oper     // test_const_liter_compound.cpp:270:5
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, b_33}) == 6'sh19) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
-    b_33 = b_33 ^ 'h10;
+    b_33 = b_33 ^ 6'sh10;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, b_33}) == 5'sh9) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
@@ -1820,9 +1820,9 @@ begin : suffixes     // test_const_liter_compound.cpp:330:5
     `ifndef INTEL_SVA_OFF
         assert (lu == 34'h2540BE400) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
-    li = 34'h2540BE400;
+    li = 35'sh2540BE400;
     `ifndef INTEL_SVA_OFF
-        assert (li == 34'h2540BE400) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
+        assert (li == 35'sh2540BE400) else $error("Assertion failed at test_const_liter_compound.cpp:53:24>");
     `endif // INTEL_SVA_OFF
     i = ~12;
     `ifndef INTEL_SVA_OFF

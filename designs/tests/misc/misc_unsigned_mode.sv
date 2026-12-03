@@ -98,8 +98,8 @@ begin : binary     // test_unsigned_mode.cpp:62:5
     bx = 4'd13;
     uu = -2'sd1;
     uu = 6'd42;
-    y = 16'd42;
-    y = 10'd42;
+    y = 16'sd42;
+    y = 10'sd42;
     y = -10'sd42;
     res = 32'(u1 - u);
     res = 32'(-u + u1);

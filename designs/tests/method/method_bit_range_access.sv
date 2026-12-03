@@ -370,7 +370,7 @@ begin : to_int     // test_bit_range_access.cpp:308:5
     u = (5'h11 <<< 32) + 1'd1;
     i = ((-7'sh22) <<< 32) - 3'sh2;
     bu = 6'h23;
-    bi = 'h104;
+    bi = 10'sh104;
     z = '0;
     z = u;
     `ifndef INTEL_SVA_OFF

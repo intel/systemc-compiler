@@ -242,6 +242,9 @@ svc_target(misc_const_radix GOLDEN misc_const_radix.sv NO_REMOVE_EXTRA_CODE)
 add_executable(misc_const_large test_const_large.cpp)
 svc_target(misc_const_large GOLDEN misc_const_large.sv NO_REMOVE_EXTRA_CODE)
 
+add_executable(misc_const_signed test_const_signed.cpp)
+svc_target(misc_const_signed GOLDEN misc_const_signed.sv NO_REMOVE_EXTRA_CODE)
+
 add_executable(misc_const_remove test_const_remove.cpp)
 svc_target(misc_const_remove GOLDEN misc_const_remove.sv NO_REMOVE_EXTRA_CODE)
 

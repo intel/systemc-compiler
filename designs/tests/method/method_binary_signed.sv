@@ -1869,9 +1869,9 @@ begin : liter_suff_U     // test_binary_signed.cpp:850:5
     x_1 = 8'd5 + x_1;
     x_1 = 8'd5 > x_1;
     x_1 = -8'sd6;
-    x_1 = 8'd6;
+    x_1 = 8'sd6;
     x_1 = 8'sd6 + x_1;
-    x_1 = 8'd6 > x_1;
+    x_1 = 8'sd6 > x_1;
     x_1 = 5'd10;
     x_1 = 2'(32'(U1 - 1'd1) - 1'd0);
     x_1 = 2'(32'(U1 - 1'd1) - 1'd0) > x_1;
@@ -1896,7 +1896,7 @@ begin : liter_suff_U     // test_binary_signed.cpp:850:5
     x_2 = -8'sd6;
     x_2 = 8'd6;
     x_2 = 8'sd6 + signed'({1'b0, x_2});
-    x_2 = 8'd6 > signed'({1'b0, x_2});
+    x_2 = 8'sd6 > signed'({1'b0, x_2});
     x_2 = 5'd10;
     x_2 = 2'(32'(U1 - 1'd1) - 1'd0);
     x_2 = 2'(32'(U1 - 1'd1) - 1'd0) > x_2;
@@ -1920,9 +1920,9 @@ begin : liter_suff_U     // test_binary_signed.cpp:850:5
     x_3 = 64'(8'd5 + x_3);
     x_3 = 8'd5 > x_3;
     x_3 = -8'sd6;
-    x_3 = 8'd6;
+    x_3 = 8'sd6;
     x_3 = 64'(8'sd6 + x_3);
-    x_3 = 8'd6 > x_3;
+    x_3 = 8'sd6 > x_3;
     x_3 = 5'd10;
     x_3 = 2'(32'(U1 - 1'd1) - 1'd0);
     x_3 = 2'(32'(U1 - 1'd1) - 1'd0) > x_3;
@@ -1946,7 +1946,7 @@ begin : liter_suff_U     // test_binary_signed.cpp:850:5
     x_4 = 64'(8'd5 + x_4);
     x_4 = 8'd5 > x_4;
     x_4 = -8'sd6;
-    x_4 = 8'd6;
+    x_4 = 8'sd6;
     x_4 = 64'(8'd6 + x_4);
     x_4 = 8'd6 > x_4;
     x_4 = 5'd10;
@@ -1972,7 +1972,7 @@ begin : liter_suff_U     // test_binary_signed.cpp:850:5
     x_5 = 8'sd5 + x_5;
     x_5 = 8'sd5 > x_5;
     x_5 = -8'sd6;
-    x_5 = 8'd6;
+    x_5 = 8'sd6;
     x_5 = 8'sd6 + x_5;
     x_5 = 8'sd6 > x_5;
     x_5 = 5'd10;
@@ -1998,7 +1998,7 @@ begin : liter_suff_U     // test_binary_signed.cpp:850:5
     x_6 = 8'd5 + x_6;
     x_6 = 8'd5 > x_6;
     x_6 = -8'sd6;
-    x_6 = 8'd6;
+    x_6 = 8'sd6;
     x_6 = 8'sd6 + signed'({1'b0, x_6});
     x_6 = 8'sd6 > signed'({1'b0, x_6});
     x_6 = 5'd10;

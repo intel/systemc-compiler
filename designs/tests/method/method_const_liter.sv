@@ -108,7 +108,7 @@ begin : smemByte2Bit     // test_const_liter.cpp:139:5
     bitEn = '0;
     for (int i_1 = 32'(BYTE_NUMBER - 1); i_1 >= 0; --i_1)
     begin
-        bitEn = 40'(bitEn <<< 8) | (byte_enbl[i_1] ? 'hFF : 0);
+        bitEn = 40'(bitEn <<< 8) | (byte_enbl[i_1] ? 9'shFF : 0);
     end
     TMP_0 = bitEn;
     // Call byteEn2bitEn() end
@@ -170,7 +170,7 @@ begin : extra_signed_remove     // test_const_liter.cpp:154:5
     uu = 1'd1;
     u = signed'({1'b0, uu}) + c;
     `ifndef INTEL_SVA_OFF
-        assert (signed'({1'b0, u}) == 32'hFFFFFFFC) else $error("Assertion failed at test_const_liter.cpp:71:24>");
+        assert (signed'({1'b0, u}) == 33'shFFFFFFFC) else $error("Assertion failed at test_const_liter.cpp:71:24>");
     `endif // INTEL_SVA_OFF
     ww = -7'sd42;
     w = 32'(ww + u);
@@ -601,11 +601,11 @@ begin : signed_unsigned     // test_const_liter.cpp:547:5
     // Call sign_unsign_bitwise_var_pos() begin
     lf_1 = '0;
     lfs_1 = '0;
-    si_6 = 'h55;
+    si_6 = 8'sh55;
     su_6 = 8'hCC;
-    sii_1 = 'hCC;
+    sii_1 = 9'shCC;
     suu_1 = 7'h55;
-    i_6 = 'h55;
+    i_6 = 8'sh55;
     u_6 = 8'hCC;
     llf_1 = i_6 | u_6;
     `ifndef INTEL_SVA_OFF
@@ -635,8 +635,8 @@ begin : signed_unsigned     // test_const_liter.cpp:547:5
     `ifndef INTEL_SVA_OFF
         assert (lf_1 == 8'hDD) else $error("Assertion failed at test_const_liter.cpp:71:24>");
     `endif // INTEL_SVA_OFF
-    si2 = 'h555;
-    su_6 = 'hBB;
+    si2 = 12'sh555;
+    su_6 = 9'shBB;
     lf_1 = si2 | su_6;
     `ifndef INTEL_SVA_OFF
         assert (lf_1 == 11'h5FF) else $error("Assertion failed at test_const_liter.cpp:71:24>");
@@ -733,9 +733,9 @@ begin : liter_extend_assign     // test_const_liter.cpp:589:5
     logic signed [15:0] e;
     integer f;
     integer g;
-    a1 = 'h11;
+    a1 = 6'sh11;
     a2 = -6'sh11;
-    b1 = 'h11;
+    b1 = 6'sh11;
     b2 = -6'sh11;
     `ifndef INTEL_SVA_OFF
         assert (a1 == 6'sh11) else $error("Assertion failed at test_const_liter.cpp:71:24>");
@@ -982,7 +982,7 @@ begin : liter_overflow_oper64     // test_const_liter.cpp:648:5
     A = A <<< 58;
     B = 11;
     B = B <<< 65;
-    RES = 'h18;
+    RES = 6'sh18;
     RES = RES <<< 120;
     val1_3 = A; val2_3 = B; mres_3 = RES;
     // Call pos_overflow_mul() begin
@@ -1409,8 +1409,8 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     isSigned = 1;
     // Call run_opers() begin
     // Call pos_add_sub() begin
-    a = 'h11;
-    b = 'h22;
+    a = 6'sh11;
+    b = 7'sh22;
     c = b + a;
     `ifndef INTEL_SVA_OFF
         assert (c == 7'sh33) else $error("Assertion failed at test_const_liter.cpp:697:9");
@@ -1434,7 +1434,7 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     // Call pos_add_sub() end
     // Call pos_shift() begin
     a_1 = 2;
-    b_1 = 'h22;
+    b_1 = 7'sh22;
     c_1 = b_1 <<< a_1;
     `ifndef INTEL_SVA_OFF
         assert (c_1 == 9'sh88) else $error("Assertion failed at test_const_liter.cpp:751:9");
@@ -1443,11 +1443,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_1 == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_1 = b_1 <<< 'h3;
+    e_1 = b_1 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (e_1 == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_1 = b_1 >>> 'h3;
+    f_1 = b_1 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_1 == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -1517,11 +1517,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_4 == 4'h8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_4 = b_4 <<< 'h3;
+    e_4 = b_4 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (e_4 == 9'h110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_4 = b_4 >>> 'h3;
+    f_4 = b_4 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_4 == 3'h4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -1567,11 +1567,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_6 == 4'h8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_6 = b_6 <<< 'h3;
+    e_6 = b_6 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (e_6 == 9'h110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_6 = b_6 >>> 'h3;
+    f_6 = b_6 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_6 == 3'h4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -1617,11 +1617,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, d_8}) == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_8 = b_8 <<< 'h3;
+    e_8 = b_8 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, e_8}) == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_8 = b_8 >>> 'h3;
+    f_8 = b_8 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, f_8}) == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -1667,11 +1667,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, d_10}) == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_10 = b_10 <<< 'h3;
+    e_10 = b_10 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, e_10}) == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_10 = b_10 >>> 'h3;
+    f_10 = b_10 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, f_10}) == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -1717,11 +1717,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, d_12}) == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_12 = b_12 <<< 'h3;
+    e_12 = b_12 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, e_12}) == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_12 = b_12 >>> 'h3;
+    f_12 = b_12 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, f_12}) == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -1733,8 +1733,8 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     isSigned_6 = 1;
     // Call run_opers() begin
     // Call pos_add_sub() begin
-    a_13 = 'h11;
-    b_13 = 'h22;
+    a_13 = 6'sh11;
+    b_13 = 7'sh22;
     c_13 = b_13 + a_13;
     `ifndef INTEL_SVA_OFF
         assert (c_13 == 7'sh33) else $error("Assertion failed at test_const_liter.cpp:697:9");
@@ -1758,7 +1758,7 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     // Call pos_add_sub() end
     // Call pos_shift() begin
     a_14 = 2;
-    b_14 = 'h22;
+    b_14 = 7'sh22;
     c_14 = b_14 <<< a_14;
     `ifndef INTEL_SVA_OFF
         assert (c_14 == 9'sh88) else $error("Assertion failed at test_const_liter.cpp:751:9");
@@ -1767,11 +1767,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_14 == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_14 = b_14 <<< 'h3;
+    e_14 = b_14 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (e_14 == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_14 = b_14 >>> 'h3;
+    f_14 = b_14 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_14 == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -1807,8 +1807,8 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     isSigned_7 = 1;
     // Call run_opers() begin
     // Call pos_add_sub() begin
-    a_16 = 'h11;
-    b_16 = 'h22;
+    a_16 = 6'sh11;
+    b_16 = 7'sh22;
     c_16 = 64'(b_16 + a_16);
     `ifndef INTEL_SVA_OFF
         assert (c_16 == 7'sh33) else $error("Assertion failed at test_const_liter.cpp:697:9");
@@ -1832,7 +1832,7 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     // Call pos_add_sub() end
     // Call pos_shift() begin
     a_17 = 2;
-    b_17 = 'h22;
+    b_17 = 7'sh22;
     c_17 = b_17 <<< a_17;
     `ifndef INTEL_SVA_OFF
         assert (c_17 == 9'sh88) else $error("Assertion failed at test_const_liter.cpp:751:9");
@@ -1841,11 +1841,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_17 == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_17 = 64'(b_17 <<< 'h3);
+    e_17 = 64'(b_17 <<< 3'sh3);
     `ifndef INTEL_SVA_OFF
         assert (e_17 == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_17 = b_17 >>> 'h3;
+    f_17 = b_17 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_17 == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -1881,8 +1881,8 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     isSigned_8 = 1;
     // Call run_opers() begin
     // Call pos_add_sub() begin
-    a_19 = 'h11;
-    b_19 = 'h22;
+    a_19 = 6'sh11;
+    b_19 = 7'sh22;
     c_19 = b_19 + a_19;
     `ifndef INTEL_SVA_OFF
         assert (c_19 == 7'sh33) else $error("Assertion failed at test_const_liter.cpp:697:9");
@@ -1906,7 +1906,7 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     // Call pos_add_sub() end
     // Call pos_shift() begin
     a_20 = 2;
-    b_20 = 'h22;
+    b_20 = 7'sh22;
     c_20 = b_20 <<< a_20;
     `ifndef INTEL_SVA_OFF
         assert (c_20 == 9'sh88) else $error("Assertion failed at test_const_liter.cpp:751:9");
@@ -1915,11 +1915,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_20 == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_20 = b_20 <<< 'h3;
+    e_20 = b_20 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (e_20 == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_20 = b_20 >>> 'h3;
+    f_20 = b_20 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_20 == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -1955,8 +1955,8 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     isSigned_9 = 1;
     // Call run_opers() begin
     // Call pos_add_sub() begin
-    a_22 = 'h11;
-    b_22 = 'h22;
+    a_22 = 6'sh11;
+    b_22 = 7'sh22;
     c_22 = b_22 + a_22;
     `ifndef INTEL_SVA_OFF
         assert (c_22 == 7'sh33) else $error("Assertion failed at test_const_liter.cpp:697:9");
@@ -1980,7 +1980,7 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     // Call pos_add_sub() end
     // Call pos_shift() begin
     a_23 = 2;
-    b_23 = 'h22;
+    b_23 = 7'sh22;
     c_23 = b_23 <<< a_23;
     `ifndef INTEL_SVA_OFF
         assert (c_23 == 9'sh88) else $error("Assertion failed at test_const_liter.cpp:751:9");
@@ -1989,11 +1989,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_23 == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_23 = b_23 <<< 'h3;
+    e_23 = b_23 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (e_23 == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_23 = b_23 >>> 'h3;
+    f_23 = b_23 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_23 == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -2029,47 +2029,47 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     isSigned_10 = 1;
     // Call run_opers() begin
     // Call pos_add_sub() begin
-    a_25 = 'h11;
-    b_25 = 'h22;
+    a_25 = 6'sh11;
+    b_25 = 7'sh22;
     c_25 = 32'(b_25 + a_25);
     `ifndef INTEL_SVA_OFF
-        assert (c_25 == 'h33) else $error("Assertion failed at test_const_liter.cpp:697:9");
+        assert (c_25 == 7'sh33) else $error("Assertion failed at test_const_liter.cpp:697:9");
     `endif // INTEL_SVA_OFF
     d_25 = 32'(b_25 - a_25);
     `ifndef INTEL_SVA_OFF
-        assert (d_25 == 'h11) else $error("Assertion failed at test_const_liter.cpp:701:9");
+        assert (d_25 == 6'sh11) else $error("Assertion failed at test_const_liter.cpp:701:9");
     `endif // INTEL_SVA_OFF
     e_25 = 32'(b_25 + (-6'sh11));
     `ifndef INTEL_SVA_OFF
-        assert (e_25 == 'h11) else $error("Assertion failed at test_const_liter.cpp:705:9");
+        assert (e_25 == 6'sh11) else $error("Assertion failed at test_const_liter.cpp:705:9");
     `endif // INTEL_SVA_OFF
     f_25 = 32'(b_25 - 6'sh11);
     `ifndef INTEL_SVA_OFF
-        assert (f_25 == 'h11) else $error("Assertion failed at test_const_liter.cpp:709:9");
+        assert (f_25 == 6'sh11) else $error("Assertion failed at test_const_liter.cpp:709:9");
     `endif // INTEL_SVA_OFF
     g_15 = 32'(b_25 - (-7'sh22));
     `ifndef INTEL_SVA_OFF
-        assert (g_15 == 'h44) else $error("Assertion failed at test_const_liter.cpp:713:9");
+        assert (g_15 == 8'sh44) else $error("Assertion failed at test_const_liter.cpp:713:9");
     `endif // INTEL_SVA_OFF
     // Call pos_add_sub() end
     // Call pos_shift() begin
     a_26 = 2;
-    b_26 = 'h22;
+    b_26 = 7'sh22;
     c_26 = b_26 <<< a_26;
     `ifndef INTEL_SVA_OFF
-        assert (c_26 == 'h88) else $error("Assertion failed at test_const_liter.cpp:751:9");
+        assert (c_26 == 9'sh88) else $error("Assertion failed at test_const_liter.cpp:751:9");
     `endif // INTEL_SVA_OFF
     d_26 = b_26 >>> a_26;
     `ifndef INTEL_SVA_OFF
-        assert (d_26 == 'h8) else $error("Assertion failed at test_const_liter.cpp:755:9");
+        assert (d_26 == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_26 = 32'(b_26 <<< 'h3);
+    e_26 = 32'(b_26 <<< 3'sh3);
     `ifndef INTEL_SVA_OFF
-        assert (e_26 == 'h110) else $error("Assertion failed at test_const_liter.cpp:759:9");
+        assert (e_26 == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_26 = b_26 >>> 'h3;
+    f_26 = b_26 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
-        assert (f_26 == 'h4) else $error("Assertion failed at test_const_liter.cpp:763:9");
+        assert (f_26 == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
     // Call pos_shift() end
     if (1)
@@ -2137,11 +2137,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_29 == 4'h8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_29 = 32'(b_29 <<< 'h3);
+    e_29 = 32'(b_29 <<< 3'sh3);
     `ifndef INTEL_SVA_OFF
         assert (e_29 == 9'h110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_29 = b_29 >>> 'h3;
+    f_29 = b_29 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_29 == 3'h4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -2187,11 +2187,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_31 == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_31 = 64'(b_31 <<< 'h3);
+    e_31 = 64'(b_31 <<< 3'sh3);
     `ifndef INTEL_SVA_OFF
         assert (e_31 == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_31 = b_31 >>> 'h3;
+    f_31 = b_31 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_31 == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -2261,11 +2261,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_34 == 4'h8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_34 = 64'(b_34 <<< 'h3);
+    e_34 = 64'(b_34 <<< 3'sh3);
     `ifndef INTEL_SVA_OFF
         assert (e_34 == 9'h110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_34 = b_34 >>> 'h3;
+    f_34 = b_34 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_34 == 3'h4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -2277,7 +2277,7 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     isSigned_14 = 0;
     // Call run_opers() begin
     // Call pos_add_sub() begin
-    a_35 = 'h11;
+    a_35 = 6'sh11;
     b_35 = 6'h22;
     c_35 = b_35 + a_35;
     `ifndef INTEL_SVA_OFF
@@ -2311,11 +2311,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_36 == 4'h8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_36 = b_36 <<< 'h3;
+    e_36 = b_36 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (e_36 == 9'h110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_36 = b_36 >>> 'h3;
+    f_36 = b_36 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_36 == 3'h4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -2361,11 +2361,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_38 == 4'h8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_38 = b_38 <<< 'h3;
+    e_38 = b_38 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (e_38 == 9'h110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_38 = b_38 >>> 'h3;
+    f_38 = b_38 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_38 == 3'h4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -2411,11 +2411,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_40 == 4'h8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_40 = 64'(b_40 <<< 'h3);
+    e_40 = 64'(b_40 <<< 3'sh3);
     `ifndef INTEL_SVA_OFF
         assert (e_40 == 9'h110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_40 = b_40 >>> 'h3;
+    f_40 = b_40 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_40 == 3'h4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -2427,8 +2427,8 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     isSigned_17 = 1;
     // Call run_opers() begin
     // Call pos_add_sub() begin
-    a_41 = 'h11;
-    b_41 = 'h22;
+    a_41 = 6'sh11;
+    b_41 = 7'sh22;
     c_41 = 64'(b_41 + a_41);
     `ifndef INTEL_SVA_OFF
         assert (c_41 == 7'sh33) else $error("Assertion failed at test_const_liter.cpp:697:9");
@@ -2452,7 +2452,7 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     // Call pos_add_sub() end
     // Call pos_shift() begin
     a_42 = 2;
-    b_42 = 'h22;
+    b_42 = 7'sh22;
     c_42 = b_42 <<< a_42;
     `ifndef INTEL_SVA_OFF
         assert (c_42 == 9'sh88) else $error("Assertion failed at test_const_liter.cpp:751:9");
@@ -2461,11 +2461,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_42 == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_42 = 64'(b_42 <<< 'h3);
+    e_42 = 64'(b_42 <<< 3'sh3);
     `ifndef INTEL_SVA_OFF
         assert (e_42 == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_42 = b_42 >>> 'h3;
+    f_42 = b_42 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_42 == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -2502,7 +2502,7 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     // Call run_opers() begin
     // Call pos_add_sub() begin
     a_44 = 5'h11;
-    b_44 = 'h22;
+    b_44 = 7'sh22;
     c_44 = b_44 + signed'({1'b0, a_44});
     `ifndef INTEL_SVA_OFF
         assert (c_44 == 7'sh33) else $error("Assertion failed at test_const_liter.cpp:697:9");
@@ -2526,7 +2526,7 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     // Call pos_add_sub() end
     // Call pos_shift() begin
     a_45 = 2'd2;
-    b_45 = 'h22;
+    b_45 = 7'sh22;
     c_45 = b_45 <<< a_45;
     `ifndef INTEL_SVA_OFF
         assert (c_45 == 9'sh88) else $error("Assertion failed at test_const_liter.cpp:751:9");
@@ -2535,11 +2535,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_45 == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_45 = b_45 <<< 'h3;
+    e_45 = b_45 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (e_45 == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_45 = b_45 >>> 'h3;
+    f_45 = b_45 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_45 == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -2551,7 +2551,7 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     isSigned_19 = 0;
     // Call run_opers() begin
     // Call pos_add_sub() begin
-    a_46 = 'h11;
+    a_46 = 6'sh11;
     b_46 = 6'h22;
     c_46 = signed'({1'b0, b_46}) + a_46;
     `ifndef INTEL_SVA_OFF
@@ -2585,11 +2585,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, d_47}) == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_47 = b_47 <<< 'h3;
+    e_47 = b_47 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, e_47}) == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_47 = b_47 >>> 'h3;
+    f_47 = b_47 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, f_47}) == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -2601,8 +2601,8 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     isSigned_20 = 1;
     // Call run_opers() begin
     // Call pos_add_sub() begin
-    a_48 = 'h11;
-    b_48 = 'h22;
+    a_48 = 6'sh11;
+    b_48 = 7'sh22;
     c_48 = b_48 + a_48;
     `ifndef INTEL_SVA_OFF
         assert (c_48 == 7'sh33) else $error("Assertion failed at test_const_liter.cpp:697:9");
@@ -2626,7 +2626,7 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     // Call pos_add_sub() end
     // Call pos_shift() begin
     a_49 = 2;
-    b_49 = 'h22;
+    b_49 = 7'sh22;
     c_49 = b_49 <<< a_49;
     `ifndef INTEL_SVA_OFF
         assert (c_49 == 9'sh88) else $error("Assertion failed at test_const_liter.cpp:751:9");
@@ -2635,11 +2635,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_49 == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_49 = b_49 <<< 'h3;
+    e_49 = b_49 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (e_49 == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_49 = b_49 >>> 'h3;
+    f_49 = b_49 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_49 == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -2709,11 +2709,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, d_52}) == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_52 = b_52 <<< 'h3;
+    e_52 = b_52 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, e_52}) == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_52 = b_52 >>> 'h3;
+    f_52 = b_52 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, f_52}) == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -2725,8 +2725,8 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     isSigned_22 = 1;
     // Call run_opers() begin
     // Call pos_add_sub() begin
-    a_53 = 'h11;
-    b_53 = 'h22;
+    a_53 = 6'sh11;
+    b_53 = 7'sh22;
     c_53 = b_53 + a_53;
     `ifndef INTEL_SVA_OFF
         assert (c_53 == 7'sh33) else $error("Assertion failed at test_const_liter.cpp:697:9");
@@ -2750,7 +2750,7 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     // Call pos_add_sub() end
     // Call pos_shift() begin
     a_54 = 2;
-    b_54 = 'h22;
+    b_54 = 7'sh22;
     c_54 = b_54 <<< a_54;
     `ifndef INTEL_SVA_OFF
         assert (c_54 == 9'sh88) else $error("Assertion failed at test_const_liter.cpp:751:9");
@@ -2759,11 +2759,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (d_54 == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_54 = b_54 <<< 'h3;
+    e_54 = b_54 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (e_54 == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_54 = b_54 >>> 'h3;
+    f_54 = b_54 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (f_54 == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF
@@ -2833,11 +2833,11 @@ begin : liter_extend_oper     // test_const_liter.cpp:778:5
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, d_57}) == 5'sh8) else $error("Assertion failed at test_const_liter.cpp:755:9");
     `endif // INTEL_SVA_OFF
-    e_57 = b_57 <<< 'h3;
+    e_57 = b_57 <<< 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, e_57}) == 10'sh110) else $error("Assertion failed at test_const_liter.cpp:759:9");
     `endif // INTEL_SVA_OFF
-    f_57 = b_57 >>> 'h3;
+    f_57 = b_57 >>> 3'sh3;
     `ifndef INTEL_SVA_OFF
         assert (signed'({1'b0, f_57}) == 4'sh4) else $error("Assertion failed at test_const_liter.cpp:763:9");
     `endif // INTEL_SVA_OFF

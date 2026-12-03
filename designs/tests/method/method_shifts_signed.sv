@@ -69,7 +69,7 @@ begin : shift_right_neg     // test_shifts_signed.cpp:58:5
     logic signed [63:0] B_2;
     logic signed [63:0] C_2;
     logic signed [63:0] shift_r1_2;
-    par1 = -32'sd10; par2 = 32'd31; par3 = -64'sd1;
+    par1 = -32'sd10; par2 = 32'sd31; par3 = -64'sd1;
     // Call shift_right_neg_fns() begin
     A = par1;
     B = par2;
@@ -79,7 +79,7 @@ begin : shift_right_neg     // test_shifts_signed.cpp:58:5
         assert (shift_r1 == C) else $error("Assertion failed at test_shifts_signed.cpp:30:24>");
     `endif // INTEL_SVA_OFF
     // Call shift_right_neg_fns() end
-    par1 = 32'd0; par2 = 32'd33; par3 = 64'd0;
+    par1 = 32'd0; par2 = 32'sd33; par3 = 64'd0;
     // Call shift_right_neg_fns() begin
     A = par1;
     B = par2;
@@ -89,7 +89,7 @@ begin : shift_right_neg     // test_shifts_signed.cpp:58:5
         assert (shift_r1 == C) else $error("Assertion failed at test_shifts_signed.cpp:30:24>");
     `endif // INTEL_SVA_OFF
     // Call shift_right_neg_fns() end
-    par1 = -32'sd1; par2 = 32'd10; par3 = -64'sd1;
+    par1 = -32'sd1; par2 = 32'sd10; par3 = -64'sd1;
     // Call shift_right_neg_fns() begin
     A = par1;
     B = par2;
@@ -99,7 +99,7 @@ begin : shift_right_neg     // test_shifts_signed.cpp:58:5
         assert (shift_r1 == C) else $error("Assertion failed at test_shifts_signed.cpp:30:24>");
     `endif // INTEL_SVA_OFF
     // Call shift_right_neg_fns() end
-    par1 = -32'sh80000000; par2 = 32'd31; par3 = -64'sd1;
+    par1 = -32'sh80000000; par2 = 32'sd31; par3 = -64'sd1;
     // Call shift_right_neg_fns() begin
     A = par1;
     B = par2;
@@ -129,7 +129,7 @@ begin : shift_right_neg     // test_shifts_signed.cpp:58:5
         assert (shift_r1 == C) else $error("Assertion failed at test_shifts_signed.cpp:30:24>");
     `endif // INTEL_SVA_OFF
     // Call shift_right_neg_fns() end
-    par1_2 = -63'sd10; par2_2 = 64'd31; par3_2 = -64'sd1;
+    par1_2 = -63'sd10; par2_2 = 64'sd31; par3_2 = -64'sd1;
     // Call shift_right_neg_fns() begin
     A_2 = par1_2;
     B_2 = par2_2;
@@ -167,7 +167,7 @@ begin : shift_left_neg     // test_shifts_signed.cpp:78:5
     logic signed [31:0] B_2;
     logic signed [63:0] C_2;
     logic signed [63:0] shift_l1_2;
-    par1 = -32'sd10; par2 = 32'd4; par3 = -64'sd160;
+    par1 = -32'sd10; par2 = 32'sd4; par3 = -64'sd160;
     // Call shift_left_neg_fns() begin
     A = par1;
     B = par2;
@@ -177,7 +177,7 @@ begin : shift_left_neg     // test_shifts_signed.cpp:78:5
         assert (shift_l1 == C) else $error("Assertion failed at test_shifts_signed.cpp:30:24>");
     `endif // INTEL_SVA_OFF
     // Call shift_left_neg_fns() end
-    par1 = -32'sd30; par2 = 32'd8; par3 = -64'sd7680;
+    par1 = -32'sd30; par2 = 32'sd8; par3 = -64'sd7680;
     // Call shift_left_neg_fns() begin
     A = par1;
     B = par2;
@@ -187,7 +187,7 @@ begin : shift_left_neg     // test_shifts_signed.cpp:78:5
         assert (shift_l1 == C) else $error("Assertion failed at test_shifts_signed.cpp:30:24>");
     `endif // INTEL_SVA_OFF
     // Call shift_left_neg_fns() end
-    par1 = 32'd0; par2 = 32'd33; par3 = 64'd0;
+    par1 = 32'd0; par2 = 32'sd33; par3 = 64'd0;
     // Call shift_left_neg_fns() begin
     A = par1;
     B = par2;
@@ -197,7 +197,7 @@ begin : shift_left_neg     // test_shifts_signed.cpp:78:5
         assert (shift_l1 == C) else $error("Assertion failed at test_shifts_signed.cpp:30:24>");
     `endif // INTEL_SVA_OFF
     // Call shift_left_neg_fns() end
-    par1 = -32'sd1; par2 = 32'd10; par3 = -64'sd1024;
+    par1 = -32'sd1; par2 = 32'sd10; par3 = -64'sd1024;
     // Call shift_left_neg_fns() begin
     A = par1;
     B = par2;
@@ -207,7 +207,7 @@ begin : shift_left_neg     // test_shifts_signed.cpp:78:5
         assert (shift_l1 == C) else $error("Assertion failed at test_shifts_signed.cpp:30:24>");
     `endif // INTEL_SVA_OFF
     // Call shift_left_neg_fns() end
-    par1 = -32'sh80000000; par2 = 32'd31; par3 = -64'sh4000000000000000;
+    par1 = -32'sh80000000; par2 = 32'sd31; par3 = -64'sh4000000000000000;
     // Call shift_left_neg_fns() begin
     A = par1;
     B = par2;
@@ -237,7 +237,7 @@ begin : shift_left_neg     // test_shifts_signed.cpp:78:5
         assert (shift_l1 == C) else $error("Assertion failed at test_shifts_signed.cpp:30:24>");
     `endif // INTEL_SVA_OFF
     // Call shift_left_neg_fns() end
-    par1_2 = -32'sd1; par2_2 = 32'd10; par3_2 = -64'sd1024;
+    par1_2 = -32'sd1; par2_2 = 32'sd10; par3_2 = -64'sd1024;
     // Call shift_left_neg_fns() begin
     A_2 = par1_2;
     B_2 = par2_2;
