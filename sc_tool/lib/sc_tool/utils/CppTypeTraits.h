@@ -26,7 +26,11 @@ const uint32_t EPRECISION = 64;
 /// Get radix from number in the string, string must contain correct number
 char getRadix(const std::string& s); 
 
-// Get canonical type with qualifiers removed, 
+/// Type of a record/enum declaration. Replaces TagDecl::getTypeForDecl(),
+/// which is deleted since Clang 22. Returns the canonical tag type.
+clang::QualType getDeclType(const clang::TagDecl* decl);
+
+// Get canonical type with qualifiers removed,
 // must be used to identify "const T" as T with @DeclDB
 clang::QualType getPureType(clang::QualType type);
 

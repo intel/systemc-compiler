@@ -61,7 +61,7 @@ bool isDerivedFrom(clang::QualType type, clang::QualType baseClassType)
         recDecl = recDecl->getDefinition();
         
         if (!recDecl) {
-            type->getAsCXXRecordDecl()->getTypeForDecl()->dump();
+            getDeclType(type->getAsCXXRecordDecl()).dump();
             SCT_TOOL_ASSERT (false, "No definition for declaration");
         }
         
@@ -157,35 +157,35 @@ DeclDB::DeclDB(const clang::ASTContext &ctx)
 
     matches = match(cxxRecordDecl(hasName("sc_core::sc_interface"), isDefinition()).bind("sc_core::sc_interface"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scInterfaceType = matches[0].getNodeAs<CXXRecordDecl>("sc_core::sc_interface")->getTypeForDecl()->getCanonicalTypeInternal();
+    scInterfaceType = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_core::sc_interface"));
 
     matches = match(cxxRecordDecl(hasName("sc_core::sc_modular_interface"), isDefinition()).bind("sc_core::sc_modular_interface"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scModularInterfaceType = matches[0].getNodeAs<CXXRecordDecl>("sc_core::sc_modular_interface")->getTypeForDecl()->getCanonicalTypeInternal();
+    scModularInterfaceType = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_core::sc_modular_interface"));
 
     matches = match(cxxRecordDecl(hasName("sc_dt::sc_int_base"), isDefinition()).bind("sc_int_base"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scIntBaseType = matches[0].getNodeAs<CXXRecordDecl>("sc_int_base")->getTypeForDecl()->getCanonicalTypeInternal();
+    scIntBaseType = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_int_base"));
 
     matches = match(cxxRecordDecl(hasName("sc_dt::sc_uint_base"), isDefinition()).bind("sc_uint_base"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scUIntBaseType = matches[0].getNodeAs<CXXRecordDecl>("sc_uint_base")->getTypeForDecl()->getCanonicalTypeInternal();
+    scUIntBaseType = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_uint_base"));
 
     matches = match(cxxRecordDecl(hasName("sc_dt::sc_signed"), isDefinition()).bind("sc_signed"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scSignedType = matches[0].getNodeAs<CXXRecordDecl>("sc_signed")->getTypeForDecl()->getCanonicalTypeInternal();
+    scSignedType = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_signed"));
 
     matches = match(cxxRecordDecl(hasName("sc_dt::sc_unsigned"), isDefinition()).bind("sc_unsigned"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scUnsignedType = matches[0].getNodeAs<CXXRecordDecl>("sc_unsigned")->getTypeForDecl()->getCanonicalTypeInternal();
+    scUnsignedType = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_unsigned"));
 
     matches = match(cxxRecordDecl(hasName("sc_dt::sc_bv_base"), isDefinition()).bind("sc_bv_base"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scBitVector = matches[0].getNodeAs<CXXRecordDecl>("sc_bv_base")->getTypeForDecl()->getCanonicalTypeInternal();
+    scBitVector = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_bv_base"));
 
     matches = match(cxxRecordDecl(hasName("sc_dt::sc_lv_base"), isDefinition()).bind("sc_lv_base"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scLvVector = matches[0].getNodeAs<CXXRecordDecl>("sc_lv_base")->getTypeForDecl()->getCanonicalTypeInternal();
+    scLvVector = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_lv_base"));
 
     matches = match(classTemplateSpecializationDecl(hasName("sc_dt::sc_proxy"), isDefinition()).bind("sc_proxy"), astCtx);
     for (const auto& match : matches) {
@@ -194,7 +194,7 @@ DeclDB::DeclDB(const clang::ASTContext &ctx)
         if (args.size() == 1 && args[0].getKind() == TemplateArgument::Type &&
             getPureType(args[0].getAsType()).getCanonicalType() == scLvVector)
         {
-            scLvBaseProxy = proxyDecl->getTypeForDecl()->getCanonicalTypeInternal();
+            scLvBaseProxy = getDeclType(proxyDecl);
             break;
         }
     }
@@ -202,39 +202,39 @@ DeclDB::DeclDB(const clang::ASTContext &ctx)
 
     matches = match(cxxRecordDecl(hasName("sc_core::sc_module"), isDefinition()).bind("sc_module"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scModuleType = matches[0].getNodeAs<CXXRecordDecl>("sc_module")->getTypeForDecl()->getCanonicalTypeInternal();
+    scModuleType = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_module"));
 
     matches = match(cxxRecordDecl(hasName("sc_core::sc_port_base"), isDefinition()).bind("sc_port_base"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scPortBaseType = matches[0].getNodeAs<CXXRecordDecl>("sc_port_base")->getTypeForDecl()->getCanonicalTypeInternal();
+    scPortBaseType = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_port_base"));
 
     matches = match(cxxRecordDecl(hasName("sc_core::sc_signal_channel"), isDefinition()).bind("sc_signal_channel"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scSignalChannelType = matches[0].getNodeAs<CXXRecordDecl>("sc_signal_channel")->getTypeForDecl()->getCanonicalTypeInternal();
+    scSignalChannelType = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_signal_channel"));
 
     matches = match(cxxRecordDecl(hasName("sc_core::sc_simcontext"), isDefinition()).bind("sc_simcontext"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scSimContextType = matches[0].getNodeAs<CXXRecordDecl>("sc_simcontext")->getTypeForDecl()->getCanonicalTypeInternal();
+    scSimContextType = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_simcontext"));
 
     matches = match(cxxRecordDecl(hasName("sc_core::sc_method_process"), isDefinition()).bind("sc_method_process"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scMethodProcessType = matches[0].getNodeAs<CXXRecordDecl>("sc_method_process")->getTypeForDecl()->getCanonicalTypeInternal();
+    scMethodProcessType = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_method_process"));
 
     matches = match(cxxRecordDecl(hasName("sc_core::sc_thread_process"), isDefinition()).bind("sc_thread_process"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scThreadProcessType = matches[0].getNodeAs<CXXRecordDecl>("sc_thread_process")->getTypeForDecl()->getCanonicalTypeInternal();
+    scThreadProcessType = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_thread_process"));
 
     matches = match(cxxRecordDecl(hasName("sc_core::sc_cthread_process"), isDefinition()).bind("sc_cthread_process"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scCthreadProcessType = matches[0].getNodeAs<CXXRecordDecl>("sc_cthread_process")->getTypeForDecl()->getCanonicalTypeInternal();
+    scCthreadProcessType = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_cthread_process"));
 
     matches = match(cxxRecordDecl(hasName("sc_core::sc_process_b"), isDefinition()).bind("sc_process_b"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scProcessBType = matches[0].getNodeAs<CXXRecordDecl>("sc_process_b")->getTypeForDecl()->getCanonicalTypeInternal();
+    scProcessBType = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_process_b"));
 
     matches = match(cxxRecordDecl(hasName("sc_core::sc_object"), isDefinition()).bind("sc_core::sc_object"), astCtx);
     SCT_TOOL_ASSERT(matches.size() == 1, "Error declaration match");
-    scObjectType = matches[0].getNodeAs<CXXRecordDecl>("sc_core::sc_object")->getTypeForDecl()->getCanonicalTypeInternal();
+    scObjectType = getDeclType(matches[0].getNodeAs<CXXRecordDecl>("sc_core::sc_object"));
 
     matches = match(classTemplateDecl(hasName("sc_core::sc_vector")).bind("sc_vector"), astCtx);
     SCT_TOOL_ASSERT(matches.size() > 0, "Error declaration match");

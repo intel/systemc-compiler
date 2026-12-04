@@ -1225,9 +1225,8 @@ SValue ScParseExpr::createRecValue(const clang::CXXRecordDecl* recDecl,
     }
 
     // Record value
-    SValue currec = SValue(QualType(recDecl->getTypeForDecl(), 0), 
-                           bases, parent, var, index); 
-            
+    SValue currec = SValue(getDeclType(recDecl), bases, parent, var, index);
+
     // Current module in @recval required for field initialization
     //cout << " set recval (1) " << recval << " to " << currec << endl;
     SValue lastRecval(recval); recval = currec;
