@@ -74,7 +74,7 @@ begin : run_ready_control_sct_i
         A = run_get_req_d[sct_i];
         if (A)
         begin
-            run_core_ready[sct_i] = 1;
+            run_core_ready[sct_i] = 1'd1;
         end else begin
             run_core_ready[sct_i] = !run_core_req_d[sct_i];
         end
@@ -116,9 +116,9 @@ begin : run_core_thread_sct_i
     always_ff @(posedge run_clk[sct_i] or negedge run_nrst[sct_i]) 
     begin : run_core_thread_ff
         if ( ~run_nrst[sct_i] ) begin
-            run_get_req_d[sct_i] <= 0;
-            run_core_req_d[sct_i] <= 0;
-            run_core_data_d[sct_i] <= 0;
+            run_get_req_d[sct_i] <= '0;
+            run_core_req_d[sct_i] <= '0;
+            run_core_data_d[sct_i] <= '0;
         end
         else begin
             run_get_req_d[sct_i] <= run_get_req_d_next[sct_i];
@@ -172,9 +172,9 @@ begin : resp_req_control     // sct_initiator.h:253:5
     A = resp_put_req;
     if (A)
     begin
-        resp_core_req = 1;
+        resp_core_req = 1'd1;
     end else begin
-        resp_core_req = 0;
+        resp_core_req = '0;
     end
 end
 
@@ -184,17 +184,17 @@ end
 always_comb 
 begin : methProc     // targ_vect.h:41:5
     logic TMP_0;
-    for (integer unsigned i = 0; i < 10; ++i)
+    for (int unsigned i = 0; i < 10; ++i)
     begin
         // Call reset_get() begin
-        run_get_req[i] = 0;
+        run_get_req[i] = '0;
         // Call reset_get() end
     end
     // Call reset_put() begin
-    resp_put_req = 0;
-    resp_core_data = 0;
+    resp_put_req = '0;
+    resp_core_data = '0;
     // Call reset_put() end
-    for (integer i_1 = 0; i_1 < 10; ++i_1)
+    for (int i_1 = 0; i_1 < 10; ++i_1)
     begin
         // Call request() begin
         TMP_0 = !run_core_ready[i_1] || run_core_req[i_1];
