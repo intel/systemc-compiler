@@ -791,10 +791,12 @@ std::string ScVerilogWriter::makeLiteralStr(APSInt val,
         radix = 16; isBigWidth = true;
     }
    
-    // Zero value not casted, negative value always considered as signed
+    // Zero value not casted, negative value always considered as signed,
+    // sized zero is signed as other sized literals to keep operation signed
     bool isUnsignCast = (!isZero || !useZeroAprh) && 
                         castSign == CastSign::UCAST && !isNegative;
-    bool isSignCast = !isZero && (castSign == CastSign::SCAST || isNegative);
+    bool isSignCast = (!isZero || minCastWidth || lastCastWidth) && 
+                      (castSign == CastSign::SCAST || isNegative);
     bool isCast = minCastWidth || lastCastWidth || isSignCast || isUnsignCast;
     
     string baseStr;
@@ -3065,6 +3067,20 @@ void ScVerilogWriter::putBinary(const Stmt* stmt, string opcode,
             (isSignedBinary && arithmOper || isSignedCompare && compareOper)) {
             setExprSCast(lhs, linfo);
             setExprSCast(rhs, rinfo);
+        }
+        
+        // Comparison of two signed operands is signed, as in C++ and SystemC
+        // where both are promoted to signed type, so sized literal (SC type
+        // literal) is made signed as in signed arithmetic operation, 
+        // unsized literal is signed in SV already
+        if (!skipSignCast && compareOper && !isSignedCompare &&
+            isSignedType(ltype) && isSignedType(rtype)) {
+            if (linfo.literRadix && (linfo.minCastWidth || linfo.lastCastWidth)) {
+                linfo.castSign = CastSign::SCAST;
+            }
+            if (rinfo.literRadix && (rinfo.minCastWidth || rinfo.lastCastWidth)) {
+                rinfo.castSign = CastSign::SCAST;
+            }
         }
         
         string s = getTermAsRValue(lhs, false, negBrackets, doSignCast, 
