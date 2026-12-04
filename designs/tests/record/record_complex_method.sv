@@ -98,7 +98,7 @@ begin : record_local_complex     // test_complex_method.cpp:124:5
     // Call Rec1() end
     r1_x = r1_y + 3'sd2;
     r2_x = r1_y + r2_y;
-    r1_var32 = 'hFFFF;
+    r1_var32 = 17'shFFFF;
     r2_var32 = 32'hA0A0A0A0;
     r3_x = r1_x | r2_x;
     r3_flag = '0;

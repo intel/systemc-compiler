@@ -794,22 +794,26 @@ std::string ScVerilogWriter::makeLiteralStr(APSInt val,
     // Zero value not casted, negative value always considered as signed
     bool isUnsignCast = (!isZero || !useZeroAprh) && 
                         castSign == CastSign::UCAST && !isNegative;
-    bool isSignCast = !isZero && (castSign == CastSign::SCAST || isNegative);
-    bool isCast = minCastWidth || lastCastWidth || isSignCast || isUnsignCast;
-    
+    // Based form is used for width cast, unsigned cast or non-decimal radix
+    bool isBased = minCastWidth || lastCastWidth || isUnsignCast ||
+                   radix != 10;
+    // Based literal is unsigned in Verilog, so make it signed for SLCAST
+    bool isSignCast = !isZero && (castSign == CastSign::SCAST || isNegative ||
+                                  (castSign == CastSign::SLCAST && isBased));
+
     string baseStr;
-    if (isCast || radix != 10 || (useZeroAprh && isZero)) {
+    if (isBased || isSignCast || (useZeroAprh && isZero)) {
         baseStr.append("'");
     }
     if (isSignCast) {
         baseStr.append("s");
     }
-    if (isCast || radix != 10) {
-        baseStr.append(radix == 10 ? "d" : radix == 16 ? "h" : 
+    if (isBased || isSignCast) {
+        baseStr.append(radix == 10 ? "d" : radix == 16 ? "h" :
                        radix == 8 ? "o" : "b");
     }
-    
-    //cout << "makeLiteralStr isCast " << isCast << " minCastWidth "
+
+    //cout << "makeLiteralStr isBased " << isBased << " minCastWidth "
     //     << minCastWidth << " isSignCast " << isSignCast << " isUnsignCast "
     //     << isUnsignCast << " castSign " << (unsigned)castSign 
     //     << " lastCastWidth " << lastCastWidth << endl;
@@ -1524,7 +1528,8 @@ void ScVerilogWriter::putLiteral(const Stmt* stmt, const SValue& val)
         sinfo.literRadix = radix;
         
         // Provide base form for unsigned C++ literals (with @U suffix)
-        // and for signed C++ literals which have a cast 
+        // and for signed C++ literals which have a cast, other signed
+        // literals are signed if sized/based form is used
         if (!useLiteralSimple) {
             QualType type;
             bool isCast = false;
@@ -1536,11 +1541,10 @@ void ScVerilogWriter::putLiteral(const Stmt* stmt, const SValue& val)
                 isCast = true;
             }
             if (type.getTypePtrOrNull()) {
-                bool uintCast = type->isUnsignedIntegerType();
-                bool sintCast = isCast && type->isSignedIntegerType();
-
-                if (uintCast || sintCast) {
-                    sinfo.castSign = uintCast ? CastSign::UCAST : CastSign::SCAST;
+                if (type->isUnsignedIntegerType()) {
+                    sinfo.castSign = CastSign::UCAST;
+                } else if (type->isSignedIntegerType()) {
+                    sinfo.castSign = isCast ? CastSign::SCAST : CastSign::SLCAST;
                 }
             }
         }

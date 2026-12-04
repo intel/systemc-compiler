@@ -84,10 +84,10 @@ begin : constLiter     // test_const_radix.cpp:55:5
     i1 = -2'sb1;
     i1 = 1;
     i1 = 1;
-    i1 = 'b1;
-    i2 = 'hFF;
-    i3 = 'h100;
-    i4 = 'h101;
+    i1 = 2'sb1;
+    i2 = 9'shFF;
+    i3 = 10'sh100;
+    i4 = 10'sh101;
     i5 = -9'shFF;
     i6 = -10'sh100;
     i7 = -10'sh101;
@@ -110,13 +110,13 @@ begin : constLiter     // test_const_radix.cpp:55:5
     u = 32'hFFFFFFFE;
     x = 31'h40000000;
     bx = 31'h40000000;
-    i = 'h40000000;
+    i = 32'sh40000000;
     i = 1073741824;
     i = -32'sh40000000;
     i = -32'sd1073741824;
-    y = 'h40000000;
+    y = 32'sh40000000;
     y = -32'sh40000000;
-    by = 'h40000000;
+    by = 32'sh40000000;
     by = -32'sh40000000;
     l1 = -(1'd1 <<< 63);
 end
@@ -168,7 +168,7 @@ begin : declMeth     // test_const_radix.cpp:134:5
     b3 = 1'd1;
     arr1[0] = 7'h42; arr1[1] = 6'o42; arr1[2] = 6'd42;
     arr2[0] = -8'sh42; arr2[1] = -7'so42; arr2[2] = -7'sd42;
-    l1 = 'hA5;
+    l1 = 9'shA5;
     h2 = l1;
 end
 
@@ -196,7 +196,7 @@ begin : assignMeth     // test_const_radix.cpp:153:5
     b2 = 1'd1;
     b3 = 1'd1;
     arr1[0] = 0; arr1[1] = 0; arr1[2] = 0;
-    arr1[1] = 'h42;
+    arr1[1] = 8'sh42;
     arr1[2] = 42;
     arr2[1] = -8'sh42;
     arr2[2] = -7'sd42;

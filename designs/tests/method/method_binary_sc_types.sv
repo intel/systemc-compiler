@@ -491,7 +491,7 @@ begin : sc_signed_ops_neg_consts_fns     // test_binary_sc_types.cpp:366:4
     logic signed [63:0] ba_1;
     logic signed [63:0] bo_1;
     logic signed [63:0] bx_1;
-    par1 = -10'sd5; par2 = -12'sd5; par3 = 22'd1; par4 = 30'd0; par5 = -16'sd10; par6 = -14'sd5; par7 = 22'd0; par8 = 22'd1; par9 = -32'sd10; par10 = 64'd50; par11 = 64'd2; par12 = -64'sd15; par13 = -32'sd5; par14 = -32'sd5; par15 = 32'd0; par16 = 32'd4; par17 = 32'd1; par18 = 10'd1; par19 = 32'd0; par20 = -32'sd5; par21 = -32'sd5; par22 = 10'd0;
+    par1 = -10'sd5; par2 = -12'sd5; par3 = 22'd1; par4 = 30'd0; par5 = -16'sd10; par6 = -14'sd5; par7 = 22'd0; par8 = 22'd1; par9 = -32'sd10; par10 = 64'sd50; par11 = 64'sd2; par12 = -64'sd15; par13 = -32'sd5; par14 = -32'sd5; par15 = 32'd0; par16 = 32'sd4; par17 = 32'sd1; par18 = 10'sd1; par19 = 32'd0; par20 = -32'sd5; par21 = -32'sd5; par22 = 10'd0;
     // Call sc_signed_ops_neg_consts() begin
     A = par1;
     B = par2;
@@ -566,7 +566,7 @@ begin : sc_signed_ops_neg_consts_fns     // test_binary_sc_types.cpp:366:4
         assert (bo == par22) else $error("Assertion failed at test_binary_sc_types.cpp:50:24>");
     `endif // INTEL_SVA_OFF
     // Call sc_signed_ops_neg_consts() end
-    par1_1 = 10'd0; par2_1 = -12'sd5; par3_1 = 22'd0; par4_1 = 30'd1; par5_1 = 16'd0; par6_1 = -14'sd10; par7_1 = 22'd1; par8_1 = 22'd0; par9_1 = -32'sd5; par10_1 = 64'd0; par11_1 = 64'd0; par12_1 = -64'sd10; par13_1 = 32'd0; par14_1 = -32'sd5; par15_1 = -32'sd5; par16_1 = -32'sd1; par17_1 = 64'd1; par18_1 = 55'd0; par19_1 = 40'd5; par20_1 = 32'd0; par21_1 = 32'd0; par22_1 = 10'd0;
+    par1_1 = 10'd0; par2_1 = -12'sd5; par3_1 = 22'd0; par4_1 = 30'sd1; par5_1 = 16'd0; par6_1 = -14'sd10; par7_1 = 22'sd1; par8_1 = 22'd0; par9_1 = -32'sd5; par10_1 = 64'd0; par11_1 = 64'd0; par12_1 = -64'sd10; par13_1 = 32'd0; par14_1 = -32'sd5; par15_1 = -32'sd5; par16_1 = -32'sd1; par17_1 = 64'sd1; par18_1 = 55'd0; par19_1 = 40'sd5; par20_1 = 32'd0; par21_1 = 32'd0; par22_1 = 10'd0;
     // Call sc_signed_ops_neg_consts() begin
     A_1 = par1_1;
     B_1 = par2_1;

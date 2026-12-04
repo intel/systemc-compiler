@@ -132,8 +132,8 @@ begin : long_literal     // test_const.cpp:197:5
     v2 = -33'sh80000000;
     v3 = -33'sh80000001;
     v4 = 2147483647;
-    v5 = 32'h80000000;
-    v6 = 32'h80000001;
+    v5 = 33'sh80000000;
+    v6 = 33'sh80000001;
     v7 = 64'hFFFFFFFFFFFFFFFF;
     v8 = -64'sh7FFFFFFFFFFFFFFF;
     r1 = 64'hFFFFFFFFFFFFFFFF;
@@ -177,13 +177,13 @@ always_comb
 begin : long_literal2     // test_const.cpp:218:5
     logic signed [63:0] par1;
     logic signed [31:0] par1_1;
-    par1 = 32'h80000000;
+    par1 = 33'sh80000000;
     // Call temp_func() begin
     // Call temp_func() end
     par1 = -33'sh80000000;
     // Call temp_func() begin
     // Call temp_func() end
-    par1_1 = 32'h80000000;
+    par1_1 = 32'sh80000000;
     // Call temp_func() begin
     // Call temp_func() end
     par1_1 = -32'sh80000000;
@@ -219,11 +219,11 @@ begin : signed_long_literal     // test_const.cpp:226:5
     v4 = 42;
     w1 = 2'sd1 - (-7'sd42);
     w2 = 7'sd42 - 7'sd42;
-    x1 = 33'h80000000;
+    x1 = 33'sh80000000;
     x2 = -33'sh80000000;
     x3 = -33'sh80000000;
     x4 = 33'h80000000;
-    y1 = 33'h80000000;
+    y1 = 33'sh80000000;
     y2 = -33'sh80000000;
     y3 = -33'sh80000000;
     y4 = 33'h80000000;

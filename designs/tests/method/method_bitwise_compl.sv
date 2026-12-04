@@ -250,7 +250,7 @@ begin : unsigned_bitwise     // test_bitwise_compl.cpp:216:6
     cr = ~128;
     un = ~128;
     `ifndef INTEL_SVA_OFF
-        assert (cr == 'h7F) else $error("Assertion failed at test_bitwise_compl.cpp:56:24>");
+        assert (cr == 8'sh7F) else $error("Assertion failed at test_bitwise_compl.cpp:56:24>");
     `endif // INTEL_SVA_OFF
     `ifndef INTEL_SVA_OFF
         assert (un == 32'hFFFFFF7F) else $error("Assertion failed at test_bitwise_compl.cpp:56:24>");

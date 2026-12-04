@@ -36,7 +36,7 @@ begin : testDefinedMeth     // test_use_def.cpp:150:5
     integer ss_b;
     integer a_;
     integer pp_a;
-    ss_b = 'h42;
+    ss_b = 8'sh42;
     ss_b = 32'(s + 1'd1);
     a_ = s;
     // Call Par() begin
@@ -99,9 +99,9 @@ begin : testMeth     // test_use_def.cpp:178:5
     integer ss_b;
     logic TMP_0_a;
     integer TMP_0_b;
-    ss_b = 'h42;
-    ss_b = 'h43;
-    TMP_0_b = 'h42;
+    ss_b = 8'sh42;
+    ss_b = 8'sh43;
+    TMP_0_b = 8'sh42;
     sim_a = TMP_0_a; sim_b = TMP_0_b;
 end
 
@@ -114,14 +114,14 @@ begin : clearMeth     // test_use_def.cpp:187:5
     integer ss_b;
     logic rr_a;
     integer rr_b;
-    ss_b = 'h42;
-    rr_b = 'h42;
+    ss_b = 8'sh42;
+    rr_b = 8'sh42;
     ss_a = sim_a; ss_b = sim_b;
-    ss_b = 'h41;
+    ss_b = 8'sh41;
     rr_a = ss_a; rr_b = ss_b;
     rr_a = sim_a; rr_b = sim_b;
     ss_a = 1'd1;
-    ss_b = 'h43;
+    ss_b = 8'sh43;
     rr_a = ss_a; rr_b = ss_b;
 end
 
@@ -141,7 +141,7 @@ begin : clearArrMeth     // test_use_def.cpp:214:5
     rr_b = 7'h42;
     rr_c[0] = 1'd1; rr_c[1] = 2'd2; rr_c[2] = 2'd3;
     ss_b = aim_b; ss_c = aim_c;
-    ss_b = 'h41;
+    ss_b = 8'sh41;
     rr_b = ss_b; rr_c = ss_c;
     rr_b = aim_b; rr_c = aim_c;
     ss_c[i] = 5;
@@ -160,16 +160,16 @@ begin : recRefMeth     // test_use_def.cpp:255:5
     integer ll2_b;
     logic rr_a;
     integer rr_b;
-    ss_b = 'h42;
+    ss_b = 8'sh42;
     ll1_a = ss_a; ll1_b = ss_b;
-    ll2_b = 'h42;
+    ll2_b = 8'sh42;
     ll2_a = ss_a; ll2_b = ss_b;
-    ss_b = 'h43;
-    ss_b = 'h44;
+    ss_b = 8'sh43;
+    ss_b = 8'sh44;
     ss_a = sim_a; ss_b = sim_b;
-    rr_b = 'h42;
+    rr_b = 8'sh42;
     rr_a = 1'd1;
-    rr_b = 'h45;
+    rr_b = 8'sh45;
     ss_a = rr_a; ss_b = rr_b;
 end
 
@@ -180,7 +180,7 @@ always_comb
 begin : combSigMeth     // test_use_def.cpp:289:5
     logic ss_a;
     integer ss_b;
-    ss_b = 'h42;
+    ss_b = 8'sh42;
     ss_a = csim_a; ss_b = csim_b;
     csim_a = ss_a; csim_b = ss_b;
 end
@@ -198,7 +198,7 @@ begin : methReg     // test_use_def.cpp:300:5
     integer pp1_a;
     integer pp2_a;
     integer pp_a;
-    ss_b = 'h42;
+    ss_b = 8'sh42;
     tt_a = ss_a; tt_b = ss_b;
     a_ = 1;
     // Call Par() begin
@@ -246,7 +246,7 @@ begin : threadReg_ff
         integer ss_b;
         integer a_;
         integer pp_a;
-        ss_b = 'h42;
+        ss_b = 8'sh42;
         sim2_a <= ss_a; sim2_b <= ss_b;
         a_ = 1;
         // Call Par() begin
