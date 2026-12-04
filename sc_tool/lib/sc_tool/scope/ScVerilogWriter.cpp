@@ -3069,6 +3069,20 @@ void ScVerilogWriter::putBinary(const Stmt* stmt, string opcode,
             setExprSCast(rhs, rinfo);
         }
         
+        // Comparison of two signed operands is signed, as in C++ and SystemC
+        // where both are promoted to signed type, so sized literal (SC type
+        // literal) is made signed as in signed arithmetic operation, 
+        // unsized literal is signed in SV already
+        if (!skipSignCast && compareOper && !isSignedCompare &&
+            isSignedType(ltype) && isSignedType(rtype)) {
+            if (linfo.literRadix && (linfo.minCastWidth || linfo.lastCastWidth)) {
+                linfo.castSign = CastSign::SCAST;
+            }
+            if (rinfo.literRadix && (rinfo.minCastWidth || rinfo.lastCastWidth)) {
+                rinfo.castSign = CastSign::SCAST;
+            }
+        }
+        
         string s = getTermAsRValue(lhs, false, negBrackets, doSignCast, 
                                    false, false, leftShift).first + 
                    " " + opcode + " " +

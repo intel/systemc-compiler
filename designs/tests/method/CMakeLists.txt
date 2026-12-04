@@ -219,6 +219,10 @@ svc_target(method_binary_expr_signed GOLDEN method_binary_expr_signed.sv NO_REMO
 add_executable(method_binary_signed_fail test_binary_signed_fail.cpp)
 svc_target(method_binary_signed_fail)
 
+# Comparison of a signed operand with a non-negative SC literal, issue #101
+add_executable(method_compare_signed_liter test_compare_signed_liter.cpp)
+svc_target(method_compare_signed_liter GOLDEN method_compare_signed_liter.sv)
+
 add_executable(method_binary_sc_types test_binary_sc_types.cpp)
 svc_target(method_binary_sc_types GOLDEN method_binary_sc_types.sv)
 
