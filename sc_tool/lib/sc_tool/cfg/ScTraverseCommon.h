@@ -21,7 +21,7 @@
 #include "clang/AST/Stmt.h"
 #include <iostream>
 #include <unordered_set>
-#include <math.h>
+#include <cmath>
 #include <map>
 
 namespace sc {

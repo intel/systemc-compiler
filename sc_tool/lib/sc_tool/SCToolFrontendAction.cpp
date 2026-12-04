@@ -202,7 +202,10 @@ void SCElabASTConsumer::HandleTranslationUnit(clang::ASTContext &astCtx)
             std::cout << "----------------------------------------------------------------" << std::endl;
             std::cout << " SystemC-to-Verilog translation, OK " << std::endl;
         
-        } catch (std::exception& e) {
+        } catch (...) {
+            // Catch all, with -fno-rtti std::exception& does not match
+            // exceptions from other libraries on macOS (typeinfo compared
+            // by address there), e.g. std::out_of_range from libc++
             std::cout << "----------------------------------------------------------------" << std::endl;
             std::cout << " SystemC-to-Verilog translation, ERROR " << std::endl;
         

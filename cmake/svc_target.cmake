@@ -136,13 +136,29 @@ function(svc_target exe_target)
     # User defined includes
     if(targetIncludeDir)
         foreach(loop_var ${targetIncludeDir})
+            # On macOS the host compiler implicit dirs (SDK libc++, AppleClang
+            # builtin headers) must not be passed as -I, sc_tool Clang gets
+            # them from -isysroot and -resource-dir instead
+            if(APPLE AND loop_var IN_LIST CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES)
+                continue()
+            endif()
             set(INCLUDE_DIRS ${INCLUDE_DIRS} -I${loop_var})
         endforeach()
     endif()
 
     # Internal CLang headers
-    if(CLANG_INT_INC_DIR)
-        set(INCLUDE_DIRS ${INCLUDE_DIRS} -I${CLANG_INT_INC_DIR})
+    if(CLANG_RESOURCE_DIR)
+        set(INCLUDE_DIRS ${INCLUDE_DIRS} -resource-dir ${CLANG_RESOURCE_DIR})
+    endif()
+
+    # On macOS the SDK (C and libc++ headers) must be given explicitly
+    if(APPLE)
+        if(NOT CMAKE_OSX_SYSROOT)
+            execute_process(COMMAND xcrun --show-sdk-path
+                            OUTPUT_VARIABLE CMAKE_OSX_SYSROOT
+                            OUTPUT_STRIP_TRAILING_WHITESPACE)
+        endif()
+        set(INCLUDE_DIRS ${INCLUDE_DIRS} -isysroot ${CMAKE_OSX_SYSROOT})
     endif()
 
     # Copy definitions with "-D" for synthesis target

@@ -96,9 +96,6 @@ bool isCharType(clang::QualType type);
 /// Check if type is nsigned C++ type 32bit width or less
 bool isUnsigned32bitOrLess(clang::QualType type);
 
-/// Check if the type is std::string
-bool isStdString(clang::QualType type);
-
 /// Check if the type is const char *
 bool isConstCharPtr(clang::QualType type);
 

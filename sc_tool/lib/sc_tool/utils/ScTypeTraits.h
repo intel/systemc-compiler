@@ -114,6 +114,7 @@ bool isScObject(clang::QualType type);
 
 bool isScVector(clang::QualType type);
 bool isStdVector(clang::QualType type);
+bool isStdString(clang::QualType type);
 bool isStdArray(clang::QualType type);
 
 /// @sc_base_port

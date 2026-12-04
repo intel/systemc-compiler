@@ -12,8 +12,8 @@
 #include <sc_tool/utils/CommandLine.h>
 
 #include <cassert>
-#include <malloc.h>
 #include <cstring>
+#include <stdlib.h>
 
 #ifdef _WIN32
 #include <windows.h>
