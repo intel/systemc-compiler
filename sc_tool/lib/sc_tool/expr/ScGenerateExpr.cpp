@@ -1857,13 +1857,12 @@ void ScGenerateExpr::parseBinaryStmt(BinaryOperator* stmt, SValue& val)
 
     bool skipTilda = false;
     if (opcode == BO_Assign) {
-        bool isRTilda = false;
-        if (UnaryOperator* unary = dyn_cast<UnaryOperator>(rexpr)) {
-            isRTilda = unary->getOpcode() == UO_Not;
-        }
-        if (isRTilda) {
+        // Implicit cast can be between same width types, e.g. @uint64_t to
+        // @unsigned long, so compare LHS with tilda expression type
+        UnaryOperator* unary = dyn_cast<UnaryOperator>(rexpr->IgnoreImpCasts());
+        if (unary && unary->getOpcode() == UO_Not) {
             if (auto ltraits = getIntTraits(lexpr->getType())) {
-                if (auto rtraits = getIntTraits(rexpr->getType())) {
+                if (auto rtraits = getIntTraits(unary->getType())) {
                     skipTilda = ltraits.value() == rtraits.value();
                 }
             }
