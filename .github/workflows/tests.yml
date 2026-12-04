@@ -1,0 +1,75 @@
+name: Tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-26.04, macos-26]
+        llvm: [23]
+        include:
+          # Oldest supported LLVM
+          - os: ubuntu-24.04
+            llvm: 18
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    env:
+      ICSC_HOME: ${{ github.workspace }}/../icsc
+      LLVM_VERSION: ${{ matrix.llvm }}
+
+    steps:
+      - name: Install dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          # Use apt.llvm.org for versions not in Ubuntu archive
+          if ! apt-cache show llvm-$LLVM_VERSION-dev > /dev/null 2>&1; then
+              sudo wget -qO /etc/apt/trusted.gpg.d/apt.llvm.org.asc https://apt.llvm.org/llvm-snapshot.gpg.key
+              CODENAME=$(. /etc/os-release && echo $VERSION_CODENAME)
+              echo "deb http://apt.llvm.org/$CODENAME/ llvm-toolchain-$CODENAME-$LLVM_VERSION main" \
+                  | sudo tee /etc/apt/sources.list.d/llvm.list
+              sudo apt-get update
+          fi
+          sudo apt-get install -y --no-install-recommends clang-$LLVM_VERSION \
+                                  llvm-$LLVM_VERSION-dev libclang-$LLVM_VERSION-dev \
+                                  libprotobuf-dev protobuf-compiler
+          echo "LLVM_PREFIX=/usr/lib/llvm-$LLVM_VERSION" >> $GITHUB_ENV
+
+      - name: Install dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          brew install llvm@$LLVM_VERSION protobuf
+          echo "LLVM_PREFIX=$(brew --prefix llvm@$LLVM_VERSION)" >> $GITHUB_ENV
+
+      - uses: actions/checkout@v4
+
+      - name: Build and install ICSC
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=20 \
+                -DCMAKE_INSTALL_PREFIX=$ICSC_HOME \
+                -DLLVM_DIR=$LLVM_PREFIX/lib/cmake/llvm \
+                -DClang_DIR=$LLVM_PREFIX/lib/cmake/clang
+          cmake --build build -j $(getconf _NPROCESSORS_ONLN)
+          cmake --install build
+
+      # Tests are built and run from the installed designs
+      - name: Run tests
+        run: |
+          source $ICSC_HOME/setenv.sh
+          cmake -S $ICSC_HOME -B $ICSC_HOME/build -DCMAKE_BUILD_TYPE=Release
+          cd $ICSC_HOME/build
+          ctest -j $(getconf _NPROCESSORS_ONLN) --output-on-failure
+
+      - name: Upload test logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs-${{ matrix.os }}-llvm${{ matrix.llvm }}
+          path: |
+            ${{ env.ICSC_HOME }}/build/Testing/Temporary/LastTest.log
+            ${{ env.ICSC_HOME }}/build/designs/**/*.diff
+          if-no-files-found: ignore
